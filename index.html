@@ -47,7 +47,7 @@ header,.hero{position:relative}header{height:94px;border-bottom:1px solid var(--
 @media(max-width:780px){.heroText h1{font-size:clamp(40px,12.75vw,77px);margin:23px 0 22px}.heroText p{max-width:370px;text-wrap:balance}.heroText .row{gap:9px}.heroText .btn{font-size:15px;gap:8px;padding:12px 15px}}
 @media(max-width:380px){.heroText .btn{font-size:14px;gap:6px;padding:10px 9px}.heroText .btn svg{width:16px}}
 #counter{min-width:32px}.steps .n{font-variant-numeric:tabular-nums}#counter.loop{font:26px/1 Georgia,serif;color:#fff}
-#status{font-variant-numeric:tabular-nums;white-space:nowrap}#reading{overflow-wrap:anywhere;overscroll-behavior:contain}
+#status{font-variant-numeric:tabular-nums;white-space:nowrap}#reading{overflow-wrap:anywhere;overscroll-behavior:contain;touch-action:pan-x pinch-zoom}
 #previewRef{line-height:1.2}.preview q{overflow-wrap:anywhere}
 </style></head>
 <body>
@@ -203,13 +203,23 @@ function show(h,s){$('heading').textContent=h;$('content').innerHTML=s;if(!panel
 function close(){if(panel.open)panel.close()}
 const act=(a,l,cl='btn wide')=>'<button class="'+cl+'" data-a="'+a+'">'+l+'</button>';
 const jump=(ref,label)=>'<button class="result" data-jump="'+ref+'"><b>'+title(ref)+'</b>'+esc(label||txt(ref))+'</button>';
+function fitText(){
+ const q=$('reading');
+ q.style.fontSize='';
+ if(!st.large&&q.scrollHeight>q.clientHeight+1){
+  const px=parseFloat(getComputedStyle(q).fontSize);
+  const target=Math.max(19,Math.floor(px*Math.sqrt(q.clientHeight/q.scrollHeight)));
+  q.style.fontSize=target+'px';
+  if(target>19&&q.scrollHeight>q.clientHeight+1)q.style.fontSize=Math.max(19,target-2)+'px';
+ }
+}
+window.addEventListener('resize',()=>{if(reader.open)fitText()});
 function draw(animate=false){
  const val=txt(r),list=lists[group],n=order?idx.get(r)+1:group?list.indexOf(r):feed.state.pos%refs.length+1,max=order||!group?refs.length:list.length-1;
  $('quote').textContent=val.length>88?val.slice(0,85).replace(/\s+\S*$/,'')+'…':val;$('quote').style.fontSize=val.length>74?'clamp(16px,1.35vw,21px)':'';
  $('counter').classList.toggle('loop',infinite());$('previewRef').textContent=title(r);$('counter').textContent=order?db[parts(r)[0]][1]:group?n+' / '+max:'∞';
  $('reading').textContent=val;$('reading').className='reading'+(val.length>115?' many':'')+(st.large?' large':'');$('reading').scrollTop=0;
- $('reading').style.touchAction=$('reading').scrollHeight>$('reading').clientHeight+1?'pan-y pinch-zoom':'pan-x pinch-zoom';
- $('center').style.touchAction=$('reading').style.touchAction;
+ if(reader.open)fitText();
  document.querySelector('.forYou').classList.toggle('active',!order);document.querySelector('.forBook').classList.toggle('active',order);
  all('.meter div').forEach(el=>el.style.transform='scaleX('+n/max+')');
  $('readscreen').classList.toggle('night',!!st.night);
@@ -349,19 +359,25 @@ for(let el of [$('readscreen'),$('demo')]){
  let start=null,front=el.querySelector('.front'),tap=0;
  const scrolling=e=>e.target.closest('#reading')&&$('reading').scrollHeight>$('reading').clientHeight+1;
  el.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0||scrolling(e)||e.target.closest('.bar,.compact,.actions,.hint,.phoneTop'))return;
- start={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false,h:front.offsetHeight};
+ if(!e.isPrimary||e.button!==0||e.target.closest('.bar,.compact,.actions,.hint,.phoneTop'))return;
+ const q=scrolling(e)&&e.clientX>26&&e.clientX<innerWidth-26?$('reading'):null;
+ start={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false,h:front.offsetHeight,q,top:q?.scrollTop||0};
  });
  el.addEventListener('pointermove',e=>{
  if(!start||start.id!==e.pointerId)return;let dy=e.clientY-start.y;
- if(!start.drag){if(Math.abs(dy)<8||Math.abs(dy)<Math.abs(e.clientX-start.x))return;start.drag=true;el.setPointerCapture(e.pointerId);front.getAnimations().forEach(a=>a.cancel())}
+ if(!start.drag){if(Math.abs(dy)<8||Math.abs(dy)<Math.abs(e.clientX-start.x))return;start.drag=true;el.setPointerCapture(e.pointerId);front.getAnimations().forEach(a=>a.cancel());
+  // A swipe starting inside a long verse scrolls it first. A new swipe at the boundary turns the page.
+  const q=start.q;
+  start.within=q&&(dy<0?start.top+q.clientHeight<q.scrollHeight-1:start.top>1);
+ }
+ if(start.within){start.q.scrollTop=start.top-dy;return}
  if(!reduced.matches){front.style.transform='translate3d(0,'+dy*.72+'px,0)';front.style.opacity=Math.max(.16,1-Math.abs(dy)/start.h)}
  });
  function release(e){
  if(!start||start.id!==e.pointerId)return;let s=start;start=null;
  let dy=e.clientY-s.y,duration=performance.now()-s.t;
  if(s.drag){
- guardClick=Date.now()+240;let offset=dy*.72;
+ guardClick=Date.now()+240;if(s.within)return;let offset=dy*.72;
  front.style.transform='';front.style.opacity='';
  if(e.type==='pointerup'&&(Math.abs(dy)>58||Math.abs(dy)>21&&duration<220)){flip(-Math.sign(dy),offset)}
  else if(!reduced.matches)front.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],{duration:190,easing:'ease-out'});
