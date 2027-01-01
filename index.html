@@ -46,6 +46,9 @@ header,.hero{position:relative}header{height:94px;border-bottom:1px solid var(--
 @media(max-width:980px){.heroText h1{font-size:6.7vw}}
 @media(max-width:780px){.heroText h1{font-size:clamp(40px,12.75vw,77px);margin:23px 0 22px}.heroText p{max-width:370px;text-wrap:balance}.heroText .row{gap:9px}.heroText .btn{font-size:15px;gap:8px;padding:12px 15px}}
 @media(max-width:380px){.heroText .btn{font-size:14px;gap:6px;padding:10px 9px}.heroText .btn svg{width:16px}}
+#counter{min-width:32px}.steps .n{font-variant-numeric:tabular-nums}#counter.loop{font:26px/1 Georgia,serif;color:#fff}
+#status{font-variant-numeric:tabular-nums;white-space:nowrap}#reading{overflow-wrap:anywhere;overscroll-behavior:contain}
+#previewRef{line-height:1.2}.preview q{overflow-wrap:anywhere}
 </style></head>
 <body>
 <div class="heroBox" id="start">
@@ -56,10 +59,10 @@ header,.hero{position:relative}header{height:94px;border-bottom:1px solid var(--
 <div class="stage">
 <div class="phone"><div class="screen scenic" id="demo">
 <div class="phoneTop"><button data-a="saved" aria-label="Закладки"><span data-i="bookmark"></span></button><button data-a="homefeed" class="forYou">Для вас</button><button data-a="book" class="forBook">По порядку</button><button data-a="find" aria-label="Поиск"><span data-i="search"></span></button></div>
-<button class="preview front" data-a="open" aria-label="Листать Библию"><span data-i="logo"></span><q id="quote">И свет во тьме светит, и тьма не объяла его.</q><span id="previewRef">От Иоанна 1:5</span></button>
+<button class="preview front" data-a="open" aria-label="Листать Библию"><span data-i="logo"></span><q id="quote" aria-live="polite">Открываем Писание…</q><span id="previewRef"></span></button>
 <div class="compact"><button data-a="save" aria-label="Сохранить"><span data-i="heart"></span></button><button data-a="more" aria-label="О стихе"><span data-i="book"></span></button><button data-a="share" aria-label="Поделиться"><span data-i="share"></span></button></div>
 <button class="hint" data-a="next"><span data-i="swipe"></span>Листайте вверх</button><div class="meter"><div></div></div></div></div>
-<div class="steps"><button class="round" data-a="back" aria-label="Предыдущий стих"><span data-i="up"></span></button><span class="n" id="counter"></span><button class="round" data-a="next" aria-label="Следующий стих"><span data-i="down"></span></button></div></div></main></div>
+<div class="steps"><button class="round" data-a="back" aria-label="Предыдущий стих"><span data-i="up"></span></button><span class="n" id="counter" aria-label="Лента"></span><button class="round" data-a="next" aria-label="Следующий стих"><span data-i="down"></span></button></div></div></main></div>
 
 <section class="wrap intro" id="topics"><div class="eyebrow">Тематические подборки</div><h2>Что ныне на сердце?</h2>
 <div class="cards"></div></section>
@@ -88,6 +91,69 @@ const icon=k=>k==='logo'?'<svg viewBox="0 0 48 48" fill="none" stroke="currentCo
 all('[data-i]').forEach(x=>x.innerHTML=icon(x.dataset.i));
 let queued=null;function waitForText(e){if(e.target.closest('button'))queued=e.target.closest('button')}
 document.addEventListener('click',waitForText);
+// A cycle is rebuilt from its seed. Saving the cursor also preserves backward navigation.
+function createFeed(verses, saved) {
+ const size=verses.length;
+ const valid=saved?.v===1&&saved.size===size&&Number.isInteger(saved.seed)&&saved.seed>=0&&saved.seed<=0xffffffff&&Number.isSafeInteger(saved.pos)&&saved.pos>=0;
+ const state=valid?saved:{v:1,size,seed:crypto.getRandomValues(new Uint32Array(1))[0],pos:0};
+ const deck=new Uint16Array(size);
+ // Identify equal wording without discarding distinct Bible references.
+ const repeated=new Set(),first=new Map();
+ for(let i=0;i<size;i++){
+  const text=verses[i];
+  if(first.has(text)){repeated.add(first.get(text));repeated.add(i)}
+  else first.set(text,i);
+ }
+ first.clear();
+ let current=-1;
+ function generator(round){
+  let x=state.seed+Math.imul(round,0x9e3779b9)>>>0;
+  return limit=>{
+   x=(x+0x6d2b79f5)>>>0;
+   let t=Math.imul(x^(x>>>15),x|1);
+   t^=t+Math.imul(t^(t>>>7),t|61);
+   return Math.floor(((t^(t>>>14))>>>0)/4294967296*limit)
+  };
+ }
+ function swap(i,j){const x=deck[i];deck[i]=deck[j];deck[j]=x}
+ function build(round){
+  const rand=generator(round);
+  for(let i=0;i<size;i++)deck[i]=i;
+  for(let i=size-1;i>0;i--)swap(i,rand(i+1));
+  // Fisher–Yates fixes the final card on its first draw. Keep it fixed for fast replay.
+  const prior=round>0?generator(round-1)(size):-1;
+  const slots=new Map();
+  for(let i=size-1;i>=0;i--){
+   const id=deck[i];
+   if(!repeated.has(id)&&id!==prior)continue;
+   const text=verses[id];
+   if(!slots.has(text))slots.set(text,[]);
+   slots.get(text).push(i);
+  }
+  for(const [text,positions] of slots){
+   const placed=prior>=0&&verses[prior]===text?[-1]:[];
+   for(const at of positions){
+    const near=p=>placed.some(prev=>Math.abs(p-prev)<128);
+    let pos=at;
+    if(at!==size-1&&near(at)){
+     let dst=rand(size-1);
+     for(let k=0;k<size-1;k++,dst=(dst+1)%(size-1)){
+      if(deck[dst]===prior||repeated.has(deck[dst])||near(dst))continue;
+      swap(at,dst);pos=dst;break
+     }
+    }
+    placed.push(pos)
+   }
+  }
+  current=round;
+ }
+ function value(){
+  const round=Math.floor(state.pos/size);
+  if(current!==round)build(round);
+  return deck[state.pos%size]
+ }
+ return {state,value,move(delta){state.pos=Math.max(0,state.pos+delta);return value()}}
+}
 async function startApp(){
  const src=$('data').textContent.trim();
  let bin;
@@ -119,45 +185,60 @@ const reader=$('reader'),panel=$('panel'),key='altar-public-v1';
 let st={},localOK=true;try{st=JSON.parse(localStorage.getItem(key))||{}}catch{localOK=false}
 if(!Array.isArray(st.fav))st.fav=[];
 st.fav=st.fav.filter(r=>idx.has(r));const persist=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{localOK=false}};
-const original=[...lists[0]];
-function curate(){lists[0]=idx.has(st.feature)?['Лента',st.feature,...original.slice(1).filter(x=>x!==st.feature)]:[...original]}
+const original=['Выбор редактора',...lists[0].slice(1)];
+const editorGroup=lists.push(original)-1;
+lists[0]=['Для вас'];
+function curate(){lists[editorGroup]=idx.has(st.feature)?[original[0],st.feature,...original.slice(1).filter(x=>x!==st.feature)]:[...original]}
 curate();
-let group=lists[st.group]?st.group:0,order=!!st.order,r=idx.has(st.r)?st.r:lists[group][1],timer,lastWheel=0,query='',device=/(iPad|iPhone|iPod)/.test(navigator.userAgent)?0:/Android/i.test(navigator.userAgent)?1:2;
-if(!order&&!lists[group].includes(r))r=lists[group][1];
+const feed=createFeed(books.flatMap(b=>db[b][2].flat()),st.feed);
+st.feed=feed.state;
+const fmt=n=>n.toLocaleString('ru-RU');
+const liveRef=()=>refs[feed.value()];
+let group=Number.isInteger(st.group)&&lists[st.group]?st.group:0,order=!!st.order&&idx.has(st.r),timer,lastWheel=0,query='',device=/(iPad|iPhone|iPod)/.test(navigator.userAgent)?0:/Android/i.test(navigator.userAgent)?1:2;
+let r=order?st.r:group?(lists[group].includes(st.r)&&idx.has(st.r)?st.r:lists[group][1]):liveRef();
+const infinite=()=>!order&&group===0;
+persist();
 function toast(s){document.querySelector('.notice')?.remove();const t=document.createElement('div');t.className='notice';t.role='status';t.textContent=s;(panel.open?panel:reader.open?reader:document.body).append(t);clearTimeout(timer);timer=setTimeout(()=>t.remove(),2500)}
 function show(h,s){$('heading').textContent=h;$('content').innerHTML=s;if(!panel.open)panel.showModal();panel.scrollTop=0}
 function close(){if(panel.open)panel.close()}
 const act=(a,l,cl='btn wide')=>'<button class="'+cl+'" data-a="'+a+'">'+l+'</button>';
 const jump=(ref,label)=>'<button class="result" data-jump="'+ref+'"><b>'+title(ref)+'</b>'+esc(label||txt(ref))+'</button>';
 function draw(animate=false){
- const val=txt(r),list=lists[group],n=order?idx.get(r)+1:list.indexOf(r),max=order?refs.length:list.length-1;
- $('quote').textContent=val.length>99?val.slice(0,92).trim()+'…':val;$('quote').style.fontSize=val.length>74?'clamp(16px,1.35vw,21px)':'';
- $('previewRef').textContent=title(r);$('counter').textContent=order?db[parts(r)[0]][1]:n+' / '+max;
+ const val=txt(r),list=lists[group],n=order?idx.get(r)+1:group?list.indexOf(r):feed.state.pos%refs.length+1,max=order||!group?refs.length:list.length-1;
+ $('quote').textContent=val.length>88?val.slice(0,85).replace(/\s+\S*$/,'')+'…':val;$('quote').style.fontSize=val.length>74?'clamp(16px,1.35vw,21px)':'';
+ $('counter').classList.toggle('loop',infinite());$('previewRef').textContent=title(r);$('counter').textContent=order?db[parts(r)[0]][1]:group?n+' / '+max:'∞';
  $('reading').textContent=val;$('reading').className='reading'+(val.length>115?' many':'')+(st.large?' large':'');$('reading').scrollTop=0;
  $('reading').style.touchAction=$('reading').scrollHeight>$('reading').clientHeight+1?'pan-y pinch-zoom':'pan-x pinch-zoom';
  $('center').style.touchAction=$('reading').style.touchAction;
  document.querySelector('.forYou').classList.toggle('active',!order);document.querySelector('.forBook').classList.toggle('active',order);
  all('.meter div').forEach(el=>el.style.transform='scaleX('+n/max+')');
  $('readscreen').classList.toggle('night',!!st.night);
- $('ref').innerHTML=title(r)+icon('down');$('status').textContent=order?'Стих '+parts(r)[2]:(group?'Подборка':'Лента')+' · '+n+' из '+max;
+ $('ref').innerHTML=title(r)+icon('down');$('status').textContent=order?'Стих '+parts(r)[2]:group?'Подборка · '+n+' из '+max:'∞  '+fmt(n)+' из '+fmt(max);
  $('more').textContent=explain[r]||st.feature===r&&st.note?'О стихе · Пояснение':'О стихе';
  $('stream').classList.toggle('on',!order);$('order').classList.toggle('on',order);
  all('[data-a="save"]').forEach(x=>{const on=st.fav.includes(r);x.classList.toggle('fill',on);x.setAttribute('aria-label',on?'Убрать из закладок':'Сохранить');x.setAttribute('aria-pressed',String(on))});
- all('[data-a="back"]').forEach(x=>x.disabled=order&&n===1);all('[data-a="next"]').forEach(x=>x.disabled=order&&n===max);
+ all('[data-a="back"]').forEach(x=>x.disabled=order?n===1:!group&&feed.state.pos===0);all('[data-a="next"]').forEach(x=>x.disabled=order&&n===max);
  $('readBtn').innerHTML=(st.r?'Продолжить':'Читать Писание')+' '+icon('swipe');
- if(reader.open){Object.assign(st,{group,order,r});persist()}
+ if(reader.open||animate){Object.assign(st,{group,order,r});persist()}
 }
 function read(ref=r,seq=order){if(!idx.has(ref))return;close();r=ref;order=seq;if(!reader.open)reader.showModal();draw(true)}
-function pick(i){group=i;read(lists[group][1],false)}
+function pick(i){group=i;read(i?lists[i][1]:liveRef(),false)}
 function step(d){
  if(panel.open)return;
- let l=lists[group],i=l.indexOf(r)+d;
- if(order){r=refs[idx.get(r)+d]||r}
- else if(i>=l.length&&reader.open){show('Время для паузы','<p>Вы дошли до конца. Можно перечитать главу или выбрать следующую тему.</p>'+act('chapter','Прочитать главу')+act('feed','Выбрать подборку','btn wide out')+act('exit','Завершить чтение','btn wide out'));return}
- else r=l[i<1?l.length-1:i>=l.length?1:i];draw(true)
+ if(order)r=refs[idx.get(r)+d]||r;
+ else if(!group)r=refs[feed.move(d)];
+ else{
+  const l=lists[group],i=l.indexOf(r)+d;
+  if(i>=l.length&&reader.open){show('Подборка прочитана','<p>Можно продолжить чтение в ленте или выбрать ещё одну тему.</p>'+act('homefeed','Продолжить в «Для вас»')+act('topics','Другие подборки','btn wide out')+act('exit','Завершить чтение','btn wide out'));return}
+  r=l[i<1?l.length-1:i>=l.length?1:i]
+ }
+ draw(true)
 }
-function topics(){show('Выберите ленту',lists.map((l,i)=>'<button class="result" data-group="'+i+'"><b>'+l[0]+'</b>'+((l.length-1)+' стихов')+' · Читать с начала</button>').join('')+act('random','Случайный стих','btn wide out'))}
-document.querySelector('.cards').innerHTML=lists.slice(1).map((l,i)=>'<button class="tile" data-group="'+(i+1)+'"><span class="round">'+icon('arrow')+'</span><div><b>'+l[0]+'</b><span>'+(l.length-1)+' стихов · Открыть подборку</span></div></button>').join('');
+function topics(){
+ show('Выберите ленту','<button class="result" data-group="0"><b>Для вас · Бесконечная лента</b>Все '+fmt(refs.length)+' стихов в случайном порядке. Продолжить с места чтения.</button>'+lists.slice(1).map((l,i)=>'<button class="result" data-group="'+(i+1)+'"><b>'+l[0]+'</b>'+(l.length-1)+' стихов · Читать с начала</button>').join(''))
+}
+
+document.querySelector('.cards').innerHTML=lists.slice(1,editorGroup).map((l,i)=>'<button class="tile" data-group="'+(i+1)+'"><span class="round">'+icon('arrow')+'</span><div><b>'+l[0]+'</b><span>'+(l.length-1)+' стихов · Открыть подборку</span></div></button>').join('');
 
 function chapter(b=parts(r)[0],c=parts(r)[1],focus=true){
  const ch=db[b][2][c-1];
@@ -186,7 +267,7 @@ function more(){
  (ex?'<div class="eyebrow">Пояснение · Черновик</div><p>'+ex[0]+'</p><h3>Для размышления</h3><p>'+ex[1]+'</p><h3>Прочитайте также</h3>'+jump(ex[2]):'<p>Для этого места пока нет редакционного разбора. Прочитайте главу целиком, чтобы увидеть контекст.</p>')+
  act('chapter','Открыть главу')+act('share','Сделать открытку','btn wide out'))
 }
-function settings(){show('Настройки чтения','<div class="eyebrow">Синодальный перевод</div>'+act('feed','Подборки','btn wide out')+act('chapter','Книги и главы','btn wide out')+act('font',st.large?'Обычный шрифт':'Увеличить шрифт','btn wide out')+act('night',st.night?'Вернуть рассвет':'Ночной режим','btn wide out')+act('random','Случайный стих','btn wide out')+act('pay','Алтарь Плюс')+'<p class="sm" style="margin-top:20px">Листайте вверх или вниз. Дважды коснитесь текста, чтобы сохранить стих. На компьютере работают колесо и стрелки. Чтобы вернуться на сайт, нажмите крестик.</p>')}
+function settings(){show('Настройки чтения','<div class="eyebrow">Синодальный перевод</div>'+act('topics','Подборки','btn wide out')+act('chapter','Книги и главы','btn wide out')+act('font',st.large?'Обычный шрифт':'Увеличить шрифт','btn wide out')+act('night',st.night?'Вернуть рассвет':'Ночной режим','btn wide out')+act('random','Следующий стих из ленты','btn wide out')+act('pay','Алтарь Плюс')+'<p class="sm" style="margin-top:20px">В ленте «Для вас» каждый стих встречается один раз за круг. Затем порядок меняется. Листайте вверх или вниз. Дважды коснитесь текста, чтобы сохранить стих. На компьютере работают колесо и стрелки. Чтобы вернуться на сайт, нажмите крестик.</p>')}
 function pay(){
  let msg=st.sub==='trial'?'Вы пробуете «Плюс» без карты. Через 7 дней останется бесплатный доступ.':st.sub==='off'?'Продление выключено. В реальной версии преимущества сохранятся до конца оплаченного срока.':st.sub==='active'?'Подписка активна · '+(st.year?'1 190 ₽ в год':'149 ₽ в месяц')+'.':'Попробуйте расширенные разборы и аудиопланы. В демо можно проверить только оформление и отмену.';
  show('Алтарь Плюс','<div class="note">Демонстрация. Платёжные данные не запрашиваются, списаний нет.</div><p>'+msg+'</p>'+
@@ -196,7 +277,7 @@ function pay(){
 }
 function checkout(){show('Пример оплаты','<div class="note">Тестовый экран без реального платежа</div><div class="box"><b>Алтарь Плюс</b><h3>'+(st.year?'1 190 ₽ за год':'149 ₽ за месяц')+'</h3><p>Затем '+(st.year?'1 190 ₽ каждый год':'149 ₽ каждый месяц')+' до отмены. Продление можно отключить в подписке.</p></div><label>Способ оплаты<select><option>СБП · демонстрация</option><option>Банковская карта · демонстрация</option></select></label><label><input id="agree" type="checkbox" style="width:auto"> Согласен с условиями регулярных платежей</label>'+act('paid','Смоделировать успешную оплату')+act('pay','Вернуться','btn wide out'))}
 function admin(){
- show('Редактор ленты','<div class="note">Демо админки. Изменения видны только в этом браузере.</div><div class="eyebrow">66 книг · 31 169 стихов</div><label>Первый стих ленты<select id="featured">'+original.slice(1).map(x=>'<option value="'+x+'" '+(x===lists[0][1]?'selected':'')+'>'+title(x)+'</option>').join('')+'</select></label><div class="box" id="proof"></div><label>Отдельная заметка редактора<textarea id="edit" rows="3" maxlength="350" placeholder="Небольшое пояснение к стиху…">'+esc(st.note||'')+'</textarea></label><p class="sm">Текст Писания защищён от изменения. Заметка появится в разделе «О стихе».</p>'+act('publish','Сохранить и открыть ленту')+act('restore','Вернуть исходную подборку','btn wide out'));
+ show('Редактор ленты','<div class="note">Демо админки. Изменения видны только в этом браузере.</div><div class="eyebrow">66 книг · 31 169 стихов</div><label>Первый стих подборки «Выбор редактора»<select id="featured">'+original.slice(1).map(x=>'<option value="'+x+'" '+(x===lists[editorGroup][1]?'selected':'')+'>'+title(x)+'</option>').join('')+'</select></label><div class="box" id="proof"></div><label>Отдельная заметка редактора<textarea id="edit" rows="3" maxlength="350" placeholder="Небольшое пояснение к стиху…">'+esc(st.note||'')+'</textarea></label><p class="sm">Текст Писания защищён от изменения. Заметка появится в разделе «О стихе».</p>'+act('publish','Сохранить и открыть подборку')+act('restore','Вернуть исходную подборку','btn wide out'));
  $('proof').textContent=txt($('featured').value);$('featured').onchange=()=>{$('proof').textContent=txt($('featured').value);$('edit').value=$('featured').value===st.feature?st.note||'':''}
 }
 
@@ -227,26 +308,26 @@ function share(){
 }
 const actions={homefeed:()=>pick(0),
  open:()=>read(),close,exit:()=>{close();reader.close();draw()},back:()=>flip(-1),next:()=>flip(1),
- feed:()=>order?(group=0,read(lists[0][1],false)):topics(),book:()=>order?chapter():read(r,true),find,more,chapter:()=>chapter(),nextchap:()=>chapter($('bookList').value,+$('chNum').value+1,false),
- random:()=>read(refs[Math.floor(Math.random()*refs.length)],true),
+ topics,feed:()=>infinite()?topics():pick(0),book:()=>order?chapter():read(r,true),find,more,chapter:()=>chapter(),nextchap:()=>chapter($('bookList').value,+$('chNum').value+1,false),
+ random:()=>{group=0;read(refs[feed.move(1)],false)},
  saved:()=>show('Мои закладки',st.fav.length?st.fav.map(x=>jump(x)).join(''):'<p>Нажмите сердечко под стихом. Сохранённые места появятся здесь.</p>'+act('open','К чтению')),
  save:()=>{let on=st.fav.includes(r);if(on)st.fav=st.fav.filter(x=>x!==r);else st.fav.unshift(r);persist();draw();toast(!localOK?'Только до закрытия страницы':on?'Убрано из закладок':'Добавлено в закладки')},
  settings,night:()=>{st.night=!st.night;close();draw()},font:()=>{st.large=!st.large;close();draw()},
  share,download:()=>{let a=document.createElement('a');a.href=$('postcard').toDataURL();a.download='Алтарь — '+title(r).replace(':','-')+'.png';a.click()},
  send:async()=>{try{await navigator.share({text:txt(r)+'\n'+title(r)+' · Синодальный перевод'})}catch(e){if(e.name!=='AbortError')toast('Скопируйте текст или скачайте открытку')}} ,
  copy:async()=>{let text=txt(r)+'\n'+title(r)+' · Синодальный перевод';try{await navigator.clipboard.writeText(text);toast('Скопировано')}catch{show('Скопируйте текст','<textarea rows="7" readonly id="manual">'+esc(text)+'</textarea>');$('manual').select()}},
- admin,publish:()=>{st.feature=$('featured').value;st.note=$('edit').value.trim();curate();pick(0);toast('Сохранено в демоверсии')},restore:()=>{delete st.feature;delete st.note;curate();pick(0)},
+ admin,publish:()=>{st.feature=$('featured').value;st.note=$('edit').value.trim();curate();pick(editorGroup);toast('Сохранено в демоверсии')},restore:()=>{delete st.feature;delete st.note;curate();pick(editorGroup)},
  pay,year:()=>{st.year=true;pay()},month:()=>{st.year=false;pay()},checkout,paid:()=>{if(!$('agree').checked)return toast('Подтвердите условия демо');st.sub='active';persist();pay()},
  trial:()=>{st.sub='trial';persist();pay()},resetpay:()=>{delete st.sub;delete st.year;persist();pay()},unsub:()=>{st.sub='off';persist();pay()},revoke:()=>{st.sub='off';persist();show('Списания запрещены','<p>В этом примере отвязали способ оплаты и отключили продление. Реальных списаний не было.</p>'+act('pay','К подписке'))},
  install:async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('nativeInstall').style.display='none'}},
- about:()=>show('Об «Алтаре»','<p>«Алтарь» создан для ежедневного чтения Священного Писания на русском языке. Листайте стихи, читайте главы по порядку и сохраняйте дорогие сердцу строки. Пояснения в тестовой версии ещё проходят редакторскую проверку.</p><h3>Текст Библии</h3><p>Синодальный перевод из <a class="uline" href="https://ebible.org/details.php?id=russyn" target="_blank" rel="noopener">eBible.org</a>, набор russyn в общественном достоянии. В него входят 66 книг, 1 189 глав и 31 169 стихов. Дополнительные книги православных изданий в эту версию не включены.</p><h3>Данные на устройстве</h3><p>Позиция чтения, избранное, настройки и демонстрационные изменения остаются в текущем браузере. При очистке данных они исчезнут. Сервис не отправляет их на сервер. Оплата и админка работают только для демонстрации.</p>'+act('admin','Открыть демо админки','btn wide out'))
+ about:()=>show('Об «Алтаре»','<p>«Алтарь» создан для ежедневного чтения Священного Писания на русском языке. В ленте «Для вас» все 31 169 стихов идут в случайном порядке. До конца круга одно и то же место Писания не повторяется. Когда круг закончится, порядок изменится. В разных главах иногда встречаются одинаковые слова. Пояснения в тестовой версии ещё проходят редакторскую проверку.</p><h3>Текст Библии</h3><p>Синодальный перевод из <a class="uline" href="https://ebible.org/details.php?id=russyn" target="_blank" rel="noopener">eBible.org</a>, набор russyn в общественном достоянии. В него входят 66 книг, 1 189 глав и 31 169 стихов. Дополнительные книги православных изданий в эту версию не включены.</p><h3>Данные на устройстве</h3><p>Позиция чтения, избранное, настройки и демонстрационные изменения остаются в текущем браузере. При очистке данных они исчезнут. Сервис не отправляет их на сервер. Оплата и админка работают только для демонстрации.</p>'+act('admin','Открыть демо админки','btn wide out'))
 };
 document.addEventListener('click',e=>{
  const item=e.target.closest('button');if(!item||Date.now()<guardClick)return;
  let d=item.dataset;if(d.a&&actions[d.a])actions[d.a]();else if(d.jump)read(d.jump,true);else if(d.group!==undefined)pick(+d.group);else if(d.device!==undefined)deviceInfo(+d.device)
 });
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let lastDirection=1,guardClick=0;
+let guardClick=0;
 function moveIn(el,dir,start=0){
  if(reduced.matches)return;
  el.getAnimations().forEach(a=>a.cancel());
@@ -290,10 +371,10 @@ for(let el of [$('readscreen'),$('demo')]){
  }
  }
  el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
- el.addEventListener('wheel',e=>{if(panel.open||scrolling(e)||e.ctrlKey)return;e.preventDefault();if(Math.abs(e.deltaY)>9&&Date.now()-lastWheel>390){flip(Math.sign(e.deltaY));lastWheel=Date.now()}},{passive:false});
+ el.addEventListener('wheel',e=>{if(panel.open||e.ctrlKey)return;if(scrolling(e)){const q=$('reading');if(e.deltaY>0?q.scrollTop+q.clientHeight<q.scrollHeight-1:q.scrollTop>1)return}e.preventDefault();if(Math.abs(e.deltaY)>9&&Date.now()-lastWheel>390){flip(Math.sign(e.deltaY));lastWheel=Date.now()}},{passive:false});
 }
 
-draw();if(location.hash==='#read'||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)read();
+draw();if(location.hash==='#feed')pick(0);else if(location.hash==='#read'||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)read();
 document.removeEventListener('click',waitForText);if(queued)queued.click();
 if(web&&'serviceWorker' in navigator){
  const info=$('offlineInfo');
