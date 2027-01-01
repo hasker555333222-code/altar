@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Алтарь">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex,nofollow">
+<title>Алтарь · Как TikTok, только для верующих</title>
+<meta name="theme-color" content="#153f3d"><meta name="description" content="Читайте Библию на русском. Один стих на экране, вся глава под рукой.">
+<link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon180.png"><link rel="icon" href="./icon192.png">
+<style>
+:root{--ink:#163c39;--paper:#fcf8f0;--mute:#52635e;--gold:#955426;--line:#14393226;--serif:Georgia,'Times New Roman',serif;--lake:url(./lake.webp)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.53 "Segoe UI",Arial,sans-serif}
+body:has(dialog[open]){overflow:hidden}button,a,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}a{text-decoration:none}button{background:none;border:0;padding:0;line-height:1.28}button:hover,a:hover{opacity:.82}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c17829;outline-offset:3px}button:disabled{opacity:.4;cursor:default}h1,h2,h3,p{margin:0}h1,h2,h3{font:400 1em/1.07 var(--serif);letter-spacing:-.043em}p{color:var(--mute)}svg{vertical-align:middle;flex-shrink:0}svg.i{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}small,.sm{font:400 14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--mute)}.wrap{width:min(86%,1190px);margin:auto}.row,nav,.brand,.btn,header,.act,.pair,.foot,.tabs,.bar,.hero,.panelhead{display:flex;align-items:center;gap:14px}.row{flex-wrap:wrap}.bar,.foot,.panelhead,header{justify-content:space-between}.brand{gap:10px;font:400 26px var(--serif);letter-spacing:-1px}.brand svg{width:45px;height:45px}.heroBox{position:relative;background:linear-gradient(to bottom,#fff9eb26 65%,#0d332f12),var(--lake) center/cover;overflow:hidden}.heroBox:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 18% 44%,#fff5df99,transparent 58%);pointer-events:none}
+header,.hero{position:relative}header{height:94px;border-bottom:1px solid var(--line)}nav{gap:36px;font-size:15px;font-weight:500}.btn{display:inline-flex;font-weight:600;justify-content:center;text-align:center;border-radius:200px;background:var(--ink);color:#fffaf0;border:1px solid transparent;min-height:55px;gap:12px;padding:13px 25px;line-height:1.25;transition:.18s}.btn:hover{opacity:1;background:#28605a;transform:translateY(-1px)}.btn.out{background:#fffcf242;border-color:#153e3d66;color:var(--ink)}.btn.out:hover{background:#fffaf0bb}.btn.mini{font-size:14px;min-height:43px;padding:11px 20px;gap:8px}.btn.mini svg{width:17px;height:17px}.hero{justify-content:space-between;min-height:clamp(645px,calc(97svh - 94px),850px);padding:36px 0 62px;gap:0}.heroText{padding-bottom:clamp(42px,8vh,95px);width:59%}.eyebrow{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.17em;font-weight:650;font-size:11px;color:var(--gold)}.eyebrow:before{content:"";display:inline-block;width:29px;height:1px;background:currentColor}h1{font-size:clamp(58px,6.65vw,100px);line-height:1.025;letter-spacing:-.055em;margin:28px 0 25px}em{font-family:var(--serif);font-weight:400}.heroText p{font-size:clamp(17px,1.42vw,21px);line-height:1.5;max-width:455px;color:#294642;text-wrap:pretty}.heroText .row{margin-top:33px;gap:15px}.heroText .out{background:#fffaf0af;border-color:#153e3d44}.stage{display:flex;align-items:center;justify-content:center;width:42%;gap:25px}.phone{position:relative;background:#142b2e;border:2px solid #bcae92;padding:7px;box-shadow:0 0 0 2px #1c2a29,4px 8px 0 #09171610,12px 27px 48px #0f292e52;border-radius:45px;width:clamp(268px, min(23vw,35vh),348px);aspect-ratio: .514;flex-shrink:0}.phone:before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);z-index:2;width:27%;height:3.6%;background:#102122;border-radius:50px}
+.screen{background:linear-gradient(#fff7e671,transparent 66%,#0524280a 70%,#072c30e8 98%),var(--lake) 58% center/cover #fce7ca;position:relative;display:flex;align-items:center;flex-direction:column;justify-content:space-between;isolation:isolate;text-align:center;overflow:hidden;border-radius:36px;height:100%}.screen .bar{width:100%;padding:16% 7% 0;font-size:13px;font-weight:600;gap:3px}.preview{display:flex;flex-direction:column;align-items:center;position:absolute;top:25%;left:5%;right:5%;height:39%;justify-content:center;gap:12px}.preview span{font-size:12px;font-weight:600}.preview q{quotes:none;font:clamp(21px,1.81vw,28px)/1.27 var(--serif);letter-spacing:-.026em;text-wrap:balance}.preview .ic{color:var(--gold)}.act{color:white;width:100%;padding:0 7% 7%;justify-content:space-around;gap:5px}.act button{display:grid;place-items:center;gap:7px;font-size:11px;min-width:50px;min-height:48px}.act .i{height:23px;width:23px}.steps{display:grid;gap:10px}.round{border-radius:50%;display:grid;place-items:center;width:44px;height:44px;flex-shrink:0}.steps .round{background:#fffbefb8;border:1px solid #fffc}.round:hover,.paper{background:#fffcf5c9;opacity:1}.n{font-size:12px;text-align:center;font-variant-numeric:tabular-nums}.intro{padding:90px 0}.intro h2,.split h2{font-size:clamp(38px,4.4vw,64px);margin:20px 0 30px}.cards{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}.tile{height:276px;border-radius:24px;padding:25px 26px;background:linear-gradient(180deg,#133f3d03 0,#123d40bb 73%,#102d30ec),var(--lake) 2% 60%/cover;color:#fffaef;display:flex;flex-direction:column;align-items:start;text-align:left;justify-content:space-between;transition:.2s}.tile:hover{opacity:1;transform:translateY(-4px)}.tile:nth-child(2){background-position:58% 50%}.tile:nth-child(3){background-position:98% 50%}.tile .round{display:grid;margin-top:0;align-self:end;color:var(--ink);background:var(--paper)}.tile b{font:normal clamp(25px,2.4vw,35px)/1.08 var(--serif);letter-spacing:-.03em}.tile span{font-size:14px;display:block;margin-top:8px}.split{display:grid;gap:8%;grid-template-columns:46% 46%;align-items:center}.dark{background:#163d3b;color:var(--paper);padding:78px 0}.dark .eyebrow,.dark .sm{color:#eac18a}.dark p{color:#e5ebe0;max-width:470px}.dark .btn{background:var(--paper);color:var(--ink);margin-top:27px}.price{border-bottom:1px solid #ffffff44;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.price b{font:400 32px var(--serif)}.tab,select,input,textarea,.box{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fffdf8}input,select,textarea{width:100%;margin:7px 0 14px;min-width:0}label{font-size:15px;font-weight:600;display:block}input,select,textarea{font-weight:400;font-size:16px}textarea{resize:vertical}.tabs{gap:4px;padding:4px;border-radius:28px;background:#21453c0c;width:fit-content}.tab{border:none;background:none;border-radius:25px;padding:10px 22px;font-size:15px}.tab.on{background:var(--ink);color:white}.how{min-height:145px;margin-top:20px}ol{padding-left:23px}li{margin:7px 0}footer{border-top:1px solid var(--line);padding:27px 0 39px}.foot{flex-wrap:wrap}.foot .row{font-size:14px;gap:23px}.foot p{width:100%;font-size:13px}.uline{text-decoration:underline;text-underline-offset:4px}
+.shade{background:#09272308}.long{width:100%}.wide{width:100%;margin-top:12px}.stack{display:grid;gap:12px}.fill .i{fill:currentColor}dialog{border:none;padding:0;background:var(--paper);color:var(--ink);border-radius:26px;width:min(94vw,560px);max-width:100%;max-height:91dvh;overscroll-behavior:contain;box-shadow:0 20px 70px #11292238}dialog::backdrop{background:#0923228f;backdrop-filter:blur(8px)}.panelhead{padding:16px 21px 12px 26px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4}.panelhead h2{font-size:28px}.content{padding:20px 26px 26px}.content p+p,.content .box+p,.content p+.box{margin-top:12px}.content h3{font-size:24px;margin:12px 0}.content .eyebrow{margin-bottom:13px}.content .verse{color:var(--ink);font:23px/1.45 var(--serif);margin-bottom:15px}.content .box{margin-bottom:14px}.result{width:100%;padding:13px 10px;text-align:left;border-bottom:1px solid var(--line);line-height:1.55}.result:hover{background:#1b504508}.result b{display:block;color:var(--gold);font-size:14px}.result.sel{background:#f3dec4;border-radius:12px}.ch{font:20px/1.55 var(--serif)}.ch sup{font:13px "Segoe UI",sans-serif;color:var(--gold);margin-right:7px}.chapbar{display:grid;grid-template-columns:1fr 85px;gap:10px}.chapbar select{margin-bottom:7px}#reader{width:100vw;height:100dvh;max-height:100dvh;max-width:100vw;border-radius:0;margin:0;background:#112f30;overflow:hidden}#reader[open]{display:flex;align-items:center;justify-content:center}#reader::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a2b2dc4,#072d2c99),var(--lake) center/cover;filter:blur(16px)}.readerScreen{width:min(100%,560px);height:100%;border-radius:0;background-position:center,58% 50%;background-image:linear-gradient(#fff9eeaa,#fff6e886 54%,#fff5eb00 70%,#102b31ec 97%),var(--lake);box-shadow:0 0 70px #11272147;padding:max(15px,env(safe-area-inset-top)) 15px max(16px,env(safe-area-inset-bottom))}
+.readerScreen>.bar{padding:0 2px}.readerScreen .bar .round{background:#fffaf380}.readerScreen .bar .row{gap:7px;flex-wrap:nowrap}.center{flex:1;display:grid;align-content:center;justify-items:center;min-height:0;width:100%;max-width:472px;padding:8px 0 10%;touch-action:pan-y pinch-zoom}.reading{touch-action:pan-y pinch-zoom;font:clamp(25px,4.4vh,41px)/1.28 var(--serif);text-wrap:balance;letter-spacing:-.03em;max-height:43dvh;overflow-y:auto;overscroll-behavior:contain;text-align:center;padding:0 5px;user-select:text;white-space:normal}.reading.many{font-size:clamp(20px,3.2vh,29px)}.reading.large{font-size:clamp(32px,5.1vh,52px)}#ref{margin:21px 0 0;font-weight:600;background:#fff9edbd;border-radius:32px;padding:10px 20px;display:inline-flex;align-items:center;gap:8px}#ref .i{width:15px;height:15px}#more{margin-top:10px;font-size:14px;padding:10px 20px;border-radius:30px;background:#fffbefdb}.readerScreen .act{padding:2px 0 0}.readerScreen .act button{font-size:12px;min-width:42px}.actions{position:relative;display:grid;gap:10px;justify-items:center;width:100%}.actions .row{display:flex;justify-content:center;background:#102e2db8;color:#fff;border-radius:32px;font-size:13px;gap:2px;padding:0 6px}.actions .row button{width:40px;height:39px}.actions #status{min-width:104px}.actions .round:hover{background:#ffffff28}.night{background:#163734;color:#fff8e9}.night .bar .round,.night #ref,.night #more,.night .tabs,.night .tab.on{background:#ffffff1a}.notice{position:fixed;bottom:15%;left:50%;transform:translateX(-50%);z-index:10;text-align:center;padding:12px 19px;font-size:14px;border:1px solid #fff3;background:#132f2f;color:white;border-radius:16px;width:max-content;max-width:90vw;pointer-events:none}.note{font-size:14px;color:#7a431d;background:#f7e9d4;padding:11px 14px;border-radius:12px;margin-bottom:16px}.op{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(16px);opacity:.28}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(max-width:980px){.wrap{width:90%}nav{gap:20px;font-size:14px}.heroText{width:56%}.stage{gap:12px}.heroText .btn{padding:13px 17px;font-size:15px}.steps .round{width:39px;height:39px}.heroText p{max-width:365px}.tab{padding:11px 14px}.stage .phone{width:255px}.preview q{font-size:21px}.hero{min-height:625px}.tile{padding:20px}.heroText .row{gap:9px}}
+@media(max-width:780px){header{height:74px}nav{display:none}.hero{padding:48px 0 56px;display:grid;justify-items:center;grid-template-columns:1fr;gap:42px}.heroText{width:100%;padding:0;text-align:center}.heroText p{margin:auto;max-width:410px;font-size:17px}.heroText .row,.heroText .eyebrow{justify-content:center}.heroText .eyebrow:before{display:none}.stage{width:100%;position:relative}.stage .phone{width:min(70vw,286px)}.preview q{font-size:clamp(18px,5.1vw,24px)}.steps{position:absolute;left:calc(50% + min(35vw,143px) + 10px)}.steps .round{width:34px;height:38px}.heroBox{background-position:58% center}.heroText .row{margin-top:23px}h1{font-size:clamp(47px,11vw,74px);margin:18px 0}.cards,.split{grid-template-columns:1fr;gap:16px}.intro,.dark{padding:55px 0}.tile{height:200px}.tile b{font-size:29px}.intro h2,.split h2{margin-bottom:22px}.foot{gap:22px}.tabs{max-width:100%}.price b{font-size:29px}.how{min-height:0}.heroBox .brand{font-size:23px;gap:6px}.brand svg{width:38px;height:38px}.btn.mini{padding:10px 15px}.heroText .btn{min-height:50px}.content{padding:18px}.panelhead{padding:11px 14px 11px 19px}.panelhead h2{font-size:25px}dialog:not(#reader){margin:auto auto 0;border-radius:23px 23px 0 0;width:100%;padding-bottom:env(safe-area-inset-bottom)}.readerScreen .tab{font-size:14px}}
+@media(max-width:390px){.heroText .row .btn{font-size:14px;padding:11px 12px;gap:7px}.heroText .row .btn svg{width:17px}.heroBox .brand{font-size:20px}.stage .phone{width:72vw}.stage{right:10px}.steps{left:calc(86vw - 1px)}.preview q{font-size:18px}.preview{gap:7px}.act button,.readerScreen .act button{font-size:10px}.tabs .tab{font-size:13px;padding:10px 12px}.readerScreen{padding-left:9px;padding-right:9px}.round{width:39px;height:39px}.screen .bar{font-size:12px}.brand svg{width:30px}}
+@media(max-height:600px){.readerScreen{padding:6px}.center{padding:0}.reading{max-height:30dvh;font-size:23px}.reading.many{font-size:19px}#ref{margin-top:4px;padding:7px 12px}#more{margin-top:3px;padding:7px 12px}.actions{gap:1px}.readerScreen .act button{gap:3px}.actions .row button{height:30px}}
+:root{--valley:url(./valley.webp);--cross:url(./cross.webp);--glow:#ffda91}
+.heroBox{color:#fffaf0;background:linear-gradient(180deg,#03181988,transparent 23%,#030f1318 66%,#051317a3),linear-gradient(90deg,#02141bc4,#061c2252 47%,transparent 78%),var(--valley) center/cover #061c21}.heroBox:before{display:none}.brand{font-weight:500;letter-spacing:-.03em;font-size:32px}.heroBox header{border-color:#ffffff30;height:85px}.brand path:first-child,.scenic path:first-child:not(:only-child){stroke:#bf8443}.heroBox .brand path:first-child{stroke:var(--glow)}.hero{padding:42px 0 57px;min-height:clamp(670px,calc(100svh - 85px),920px)}
+.heroText{padding-bottom:10px;width:55%}.heroText .eyebrow{color:var(--glow);font-size:12px;gap:10px}.heroText .eyebrow:before{display:none}.heroText p{color:#fffef1e8;font-size:clamp(18px,1.53vw,23px);line-height:1.45;max-width:455px}.heroText h1{font-family:"Segoe UI",Arial,sans-serif;font-weight:600;letter-spacing:-.058em;line-height:1.01;margin:24px 0 25px;font-size:clamp(69px,min(7.1vw,11.1vh),105px)}.heroText em{color:var(--glow);font-size:1.13em;letter-spacing:-.042em}
+.heroBox .btn{border-radius:16px;min-height:57px;font-size:17px;color:#0b2327;background:linear-gradient(135deg,#ffe4a8,#f5c377);border:1px solid #fff3;box-shadow:0 10px 38px #f7bd4a25;transition:transform .23s,background-color .2s}.heroBox .btn:hover{transform:translateY(-3px)}.heroBox .out{background:#ffffff0d;backdrop-filter:blur(14px);border:1px solid #ffffff50;box-shadow:none;color:#fff}.heroBox .out:hover{background:#ffffff30}.heroBox .mini{min-height:41px;border-radius:12px;font-size:15px}.fine{display:flex;align-items:center;font-size:14px;gap:12px;color:#fffef0c9;margin-top:20px}.fine i{height:3px;width:3px;border-radius:50%;background:#ffdc94}.stage{width:42%;gap:min(2.6vw,35px)}.phone{background:linear-gradient(125deg,#2c2d2b,#080909 30%,#272724 65%,#0b0c0b);padding:8px;box-shadow:0 0 0 1px #0f1414,0 30px 60px #010910aa,0 0 65px #f9b54825;border:2px solid #bab5a7;width:clamp(290px,min(24vw,37vh),370px);aspect-ratio:.509}.phone:before{background:#141517}.steps .round{background:#0b20294f;border-color:#fff6;backdrop-filter:blur(14px);width:48px;height:48px}.steps .round:hover{background:#ffffff40}.steps .n{text-shadow:0 1px 5px #000}.steps{gap:14px}
+.scenic{background:radial-gradient(ellipse at 50% 40%,#fffefa,#fbf8f2);color:#18252a;touch-action:pan-x pinch-zoom}.phoneTop{width:100%;margin-top:15%;display:flex;justify-content:space-between;align-items:center;gap:3px;padding:0 6%;font-size:13px;font-weight:600}.phoneTop button{min-height:34px}.phoneTop .i{width:18px}.phoneTop .forBook,.phoneTop .forYou{opacity:.55}.phoneTop .active{opacity:1}.phoneTop .active:after,.readerScreen .tab.on:after{content:"";display:block;width:17px;height:2px;margin:6px auto -8px;background:currentColor;border-radius:2px}
+.preview{top:23%;height:48%;gap:16px;left:8%;right:8%}.preview q{font-size:clamp(22px,1.9vw,29px);line-height:1.27}.scenic .front [data-i=logo] svg{width:41px;height:41px}#previewRef{font-weight:500;font-size:13px;color:#77654c}.compact{display:flex;align-items:center;gap:15px;justify-content:center}.compact button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}.compact button:hover{background:#8c85711a}#demo .compact{position:absolute;bottom:15%;width:100%}.compact .fill{color:#b24c3b}.hint{position:absolute;bottom:4%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:500;width:86%;height:8%;border-radius:15px;background:#192628;color:white}.hint .i{width:16px;animation:nudge 2.8s ease-in-out infinite}.meter{height:2px;width:94%;background:#89827321;border-radius:4px;overflow:hidden}.meter div{height:100%;width:100%;background:#bd8641;transform-origin:left;transition:transform .4s cubic-bezier(.16,.76,.34,1)}#demo .meter{position:absolute;bottom:2%;width:42%}
+#reader:before{background:linear-gradient(#00141b80,#08171d88),var(--valley) center/cover;filter:none}#reader .readerScreen{max-height:980px;box-shadow:0 32px 85px #0005}.readerScreen .tabs{background:transparent}.readerScreen .tab{font-weight:500;opacity:.5;padding:11px 15px}.readerScreen .tab.on{background:none;color:inherit;opacity:1;font-weight:600}.readerScreen .bar .round{background:transparent}.readerScreen .center{gap:0;touch-action:pan-x pinch-zoom;flex:none;height:70%;padding:0 4px;align-content:center}.readerScreen .front [data-i=logo]{margin-bottom:30px}.readerScreen .front [data-i=logo] svg{width:54px;height:54px}.readerScreen #ref{color:#7d5934;margin:13px 0 0;background:none;font-weight:500}.readerScreen #more{font-size:13px;background:#9873380d;border:1px solid #98733824;margin-top:3px;color:inherit}.readerScreen .actions{gap:9px}.actions .row{background:none;color:inherit;letter-spacing:.025em;gap:6px;opacity:.85}.actions .row button{background:#7d735712}.actions .row button:hover{background:#7d735727}.actions .compact{width:100%;gap:clamp(15px,6vw,38px)}.compact svg.i{width:24px;height:24px}.actions .meter{width:80%;margin:5px auto 0}.reading{max-height:39dvh;font-size:clamp(25px,min(8.2vw,4.55vh),40px);padding:2px 6px}.readerScreen.night{background:#101d21;color:#f8edda}.readerScreen.night #ref{color:#ffda91}.readerScreen.night #more{background:#ffffff08;border-color:#ffffff26}.readerScreen.night .compact .fill{color:#ff8974}
+.ghost{pointer-events:none!important;position:absolute!important;flex:none!important;margin:0!important}.front{will-change:transform,opacity}.readerScreen>.bar,.readerScreen>.actions,.phoneTop,.compact,.hint{z-index:2}#panel[open]{animation:popup .28s cubic-bezier(.2,.8,.2,1)}#reader[open] .readerScreen{animation:popup .32s cubic-bezier(.2,.8,.2,1)}.tile{background:linear-gradient(180deg,#11242c20 18%,#091d24dc 100%),var(--valley) 69% 50%/cover}.tile:nth-child(2){background-image:linear-gradient(180deg,#11242c00 18%,#091d24dc 100%),var(--cross);background-position:45% 21%}.tile:nth-child(3){background-image:linear-gradient(180deg,#11242c10 18%,#091d24e0 100%),var(--lake)}.dark{background:#0a232a}.tile .round{display:grid;margin-top:0}.burst{position:absolute;left:50%;top:46%;pointer-events:none;animation:burst .7s both;color:#c04d3a;z-index:6}.burst svg.i{width:78px;height:78px;fill:currentColor;filter:drop-shadow(0 6px 12px #511b1338)}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.05) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-88%) scale(.9)}}@keyframes popup{from{transform:translateY(25px);opacity:0}}@keyframes nudge{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(-3px)}85%{transform:translateY(1px)}}
+@media(min-width:650px){#reader .readerScreen{height:94dvh;border-radius:28px}}
+@media(max-width:980px){.heroText h1{font-size:clamp(58px,7vw,72px)}.heroBox .btn{font-size:15px;min-height:48px}.stage .phone{width:261px}.heroText .fine{font-size:13px}.stage{gap:10px}.steps .round{width:38px;height:38px}.hero{min-height:640px}.preview q{font-size:21px}}
+@media(max-width:780px){.heroBox{background:linear-gradient(180deg,#06161d75,#06161dc9 39%,#0412185e 60%,#06171ef0),var(--valley) 62% top/cover #06171f}.heroBox header{height:70px}.heroText h1{font-size:clamp(54px,11vw,80px);margin:18px 0 22px}.heroText{width:100%;padding:0}.heroText .eyebrow{font-size:10px}.heroText p{font-size:17px;max-width:380px;color:#fffbf5}.fine{justify-content:center;gap:7px}.heroBox .hero{padding:42px 0 50px;gap:40px}.stage{width:100%}.stage .phone{width:min(72vw,296px)}.steps{left:calc(50% + min(36vw,148px) + 10px)}.steps .round{width:32px;height:37px}.heroBox .mini{min-height:36px;font-size:14px}.heroBox .brand{font-size:27px}.heroBox .btn{border-radius:13px}.heroText .row{gap:9px}.heroText .btn{padding:12px 17px}.preview q{font-size:clamp(18px,5.6vw,24px)}.reading{max-height:37dvh}.scenic .front [data-i=logo] svg{width:38px;height:38px}.readerScreen .tab{font-size:14px;padding:10px 12px}.readerScreen .front [data-i=logo]{margin-bottom:20px}}
+@media(max-width:390px){.heroText .btn{padding:12px 10px;font-size:14px}.heroText .fine{font-size:12px}.preview{gap:10px}.preview q{font-size:19px}.steps{left:calc(86vw - 1px)}.phoneTop{font-size:11px}.phoneTop .i{width:15px}.heroBox .brand{font-size:24px}.actions .compact{gap:15px}.readerScreen .tab{padding:9px}.readerScreen #ref{margin-top:5px}}
+@media(max-height:650px){.readerScreen .center{height:63%}.readerScreen .front [data-i=logo]{display:none}.readerScreen .actions{gap:1px}.readerScreen #ref{margin:0}.reading{max-height:32dvh;font-size:22px}.readerScreen #more{padding:5px 12px}.readerScreen .actions .meter{display:none}.actions .compact button{height:34px}}
+@media(max-height:450px){.readerScreen .compact,.readerScreen #more{display:none}.reading{max-height:38dvh;font-size:20px}.actions .row{height:34px}.readerScreen .center{height:60%}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+#readscreen,#demo{-webkit-touch-callout:none}#readscreen .reading{-webkit-user-select:none;user-select:none}#reader .compact button,#reader .bar button{touch-action:manipulation}
+@supports (-webkit-touch-callout:none){.readerScreen{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+</style></head>
+<body>
+<div class="heroBox" id="start">
+<header class="wrap"><a class="brand" href="#start"><span data-i="logo"></span>Алтарь</a><nav><a href="#topics">Подборки</a><a href="#plus">Подписка</a><button data-a="about">О проекте</button></nav><a href="#install" class="btn mini out"><span data-i="download"></span>Установить</a></header>
+<main class="hero wrap"><div class="heroText"><div class="eyebrow"><span data-i="swipe"></span>Библия в формате ленты</div><h1>Как TikTok,<br>только для<br><em>верующих.</em></h1>
+<p>Листайте стихи из Библии вверх, как короткие видео. Новый свайп — новый стих.</p>
+<div class="row"><button class="btn" data-a="open" id="readBtn">Листать стихи <span data-i="swipe"></span></button><button class="btn out" data-a="find"><span data-i="search"></span>Найти стих</button></div><div class="fine">Бесплатно <i></i> Без регистрации <i></i> На русском</div></div>
+<div class="stage">
+<div class="phone"><div class="screen scenic" id="demo">
+<div class="phoneTop"><button data-a="saved" aria-label="Закладки"><span data-i="bookmark"></span></button><button data-a="homefeed" class="forYou">Для вас</button><button data-a="book" class="forBook">По порядку</button><button data-a="find" aria-label="Поиск"><span data-i="search"></span></button></div>
+<button class="preview front" data-a="open" aria-label="Листать Библию"><span data-i="logo"></span><q id="quote">И свет во тьме светит, и тьма не объяла его.</q><span id="previewRef">От Иоанна 1:5</span></button>
+<div class="compact"><button data-a="save" aria-label="Сохранить"><span data-i="heart"></span></button><button data-a="more" aria-label="О стихе"><span data-i="book"></span></button><button data-a="share" aria-label="Поделиться"><span data-i="share"></span></button></div>
+<button class="hint" data-a="next"><span data-i="swipe"></span>Листайте вверх</button><div class="meter"><div></div></div></div></div>
+<div class="steps"><button class="round" data-a="back" aria-label="Предыдущий стих"><span data-i="up"></span></button><span class="n" id="counter"></span><button class="round" data-a="next" aria-label="Следующий стих"><span data-i="down"></span></button></div></div></main></div>
+
+<section class="wrap intro" id="topics"><div class="eyebrow">Тематические подборки</div><h2>Что сейчас на сердце?</h2>
+<div class="cards"></div></section>
+<section class="dark" id="plus"><div class="split wrap"><div><div class="eyebrow">Алтарь Плюс</div><h2>Для тех, кто хочет<br><em>читать глубже</em></h2>
+<p>Чтение, поиск, закладки и открытки останутся бесплатными. Для подписки готовим авторские разборы, аудиопланы и дополнительные темы оформления.</p><button class="btn" data-a="pay">Посмотреть подписку <span data-i="arrow"></span></button></div>
+<div><div class="sm">Пробный доступ на 7 дней без карты</div><div class="price">Месяц<b>149 ₽</b></div><div class="price">Год<b>1 190 ₽</b></div><p style="margin-top:18px;font-size:14px">Пример тарифов. В демоверсии деньги не списываются.</p></div></div></section>
+<section class="wrap intro split" id="install"><div><div class="eyebrow">На ваших устройствах</div><h2>Всегда под рукой</h2><p id="installText"></p><p id="offlineInfo" class="sm" role="status" style="margin-top:16px"></p><button id="nativeInstall" class="btn wide" hidden style="display:none" data-a="install">Установить приложение</button></div><div><div class="tabs" id="platforms"><button class="tab" data-device="0">iPhone</button><button class="tab" data-device="1">Android</button><button class="tab" data-device="2">Компьютер</button></div><div class="how" id="guide"></div></div></section>
+<footer><div class="wrap foot"><a class="brand" href="#start"><span data-i="logo"></span>Алтарь</a><div class="row"><button data-a="saved">Закладки</button><button data-a="about">О тексте и данных</button><button class="uline" data-a="admin">Демо админки</button></div><p>Прототип · Синодальный перевод, 66 книг · <a class="uline" href="https://ebible.org/details.php?id=russyn" target="_blank" rel="noopener">eBible.org</a> · Настройки и закладки сохраняются только в этом браузере.</p></div></footer>
+<dialog id="reader" aria-label="Чтение Библии">
+<div class="screen readerScreen scenic" id="readscreen">
+<div class="bar"><button class="round" data-a="exit" aria-label="Вернуться на сайт"><span data-i="x"></span></button><div class="tabs"><button class="tab" id="stream" data-a="feed">Для вас</button><button class="tab" id="order" data-a="book">По порядку</button></div><button class="round" data-a="settings" aria-label="Меню"><span data-i="adjust"></span></button></div>
+<div class="center front" id="center"><span data-i="logo"></span><div id="reading" class="reading" aria-live="polite" tabindex="0"></div><button id="ref" data-a="chapter"></button><button data-a="more" id="more">О стихе</button></div>
+<div class="actions">
+<div class="compact"><button data-a="save" aria-label="Сохранить"><span data-i="heart"></span></button><button data-a="find" aria-label="Поиск"><span data-i="search"></span></button><button data-a="saved" aria-label="Закладки"><span data-i="bookmark"></span></button><button data-a="share" aria-label="Поделиться"><span data-i="share"></span></button></div>
+<div class="row"><button class="round" data-a="back" aria-label="Назад"><span data-i="up"></span></button><span id="status"></span><button class="round" data-a="next" aria-label="Дальше"><span data-i="down"></span></button></div>
+<div class="meter"><div></div></div></div>
+</div></dialog>
+
+<dialog id="panel" aria-labelledby="heading"><div class="panelhead"><h2 id="heading"></h2><button class="round" data-a="close" aria-label="Закрыть"><span data-i="x"></span></button></div><div class="content" id="content"></div></dialog>
+<script type="application/octet-stream" id="data"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)],esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={swipe:'M6 17l6-6 6 6M6 10l6-6 6 6',search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0a7 7 0 0 1 14 0',heart:'M12 21L3.8 13C-2 6 6 0 12 6C18 0 26 6 20.2 13Z',bookmark:'M5 4Q5 2 7 2H17Q19 2 19 4V22L12 17L5 22Z',book:'M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21',arrow:'M3 12H21M14 5L21 12L14 19',download:'M12 2V16M6 10l6 6 6-6M3 17V21H21V17',share:'M12 15V2M7 7L12 2L17 7M7 10H4V22H20V10H17',up:'M5 15L12 8L19 15',down:'M5 9L12 16L19 9',x:'M5 5L19 19M5 19L19 5',sun:'M1 17H23M6 17A6 6 0 0 1 18 17M12 3V7M3 7L6 10M21 7L18 10M6 21H18',adjust:'M2 7H6M10 7H22M2 17H14M18 17H22 M6 7a2 2 0 1 1 4 0a2 2 0 1 1-4 0M14 17a2 2 0 1 1 4 0a2 2 0 1 1-4 0'};
+const icon=k=>k==='logo'?'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#ad6533" d="M24 4v19m-6-12h12M9 10l5 6m25-6-5 6M4 20l6 2m34-2-6 2"/><path d="M3 28q13 0 21 7 8-7 21-7v9q-13-1-21 6-8-7-21-6Z M24 35v8 M13 24q6 1 11 5 5-4 11-5"/></svg>':'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+all('[data-i]').forEach(x=>x.innerHTML=icon(x.dataset.i));
+let queued=null;function waitForText(e){if(e.target.closest('button'))queued=e.target.closest('button')}
+document.addEventListener('click',waitForText);
+async function startApp(){
+ const src=$('data').textContent.trim();
+ let bin;
+ if(src){let str=atob(src);bin=new Uint8Array(str.length);for(let i=0;i<str.length;i++)bin[i]=str.charCodeAt(i)}
+ else {let response=await fetch('./russyn.bin');if(!response.ok)throw new Error('data');bin=await response.arrayBuffer()}
+ const db=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).json();$('data').remove();
+const books=Object.keys(db),refs=[],idx=new Map();
+for(let b of books)db[b][2].forEach((ch,c)=>ch.forEach((v,n)=>{let r=b+' '+(c+1)+':'+(n+1);idx.set(r,refs.length);refs.push(r)}));
+function parts(r){let [b,c,n]=r.split(/[ :]/);return [b,+c,+n]}
+function txt(r){let [b,c,n]=parts(r);return db[b][2][c-1][n-1]}
+function title(r){let [b,c,n]=parts(r);return (b==='PSA'?'Псалом':db[b][0])+' '+c+':'+n}
+const lists=[
+['Лента','JOH 1:5','MAT 5:9','PSA 55:4','ROM 12:21','1CO 13:13','PSA 118:105','MAT 6:34','PSA 117:24','1JO 4:19','MAT 11:28','PHI 4:4','LUK 6:36','1TH 5:18','JOH 14:27','PSA 33:9','MAT 7:12','PHI 4:13','COL 3:14','PSA 26:1','PSA 150:6'],
+['Когда тревожно','PSA 55:4','MAT 6:34','JOH 14:27','MAT 11:28','PSA 26:1'],
+['О любви к ближнему','MAT 7:12','LUK 6:36','ROM 12:21','MAT 5:9','COL 3:14','1CO 13:13'],
+['Поводы для радости','PSA 117:24','PHI 4:4','PSA 33:9','1TH 5:18','PSA 150:6']];
+const explain={
+'JOH 1:5':['Иоанн открывает своё Евангелие рассказом о Слове. В предыдущем стихе он связывает жизнь и свет. Обратите внимание, что свет «светит» в настоящем времени.','Как образ света меняется в стихах 4–9?','PSA 118:105'],
+'MAT 5:9':['Это одно из блаженств в начале Нагорной проповеди. Миротворцем здесь назван тот, кто помогает восстановить мир.','Чем примирение отличается от молчания после ссоры?','ROM 12:21'],
+'PSA 55:4':['В начале псалма автор говорит о преследовании. Он признаёт свой страх и в ту же минуту говорит о доверии Богу.','Какие слова повторяются в стихах 5 и 11–12?','JOH 14:27'],
+'ROM 12:21':['Эта фраза завершает обращение Павла о том, как отвечать на вражду. В предыдущем стихе он приводит конкретный пример помощи голодному врагу.','Что в этой главе названо добром?','MAT 5:9'],
+'1CO 13:13':['В стихах 4–7 Павел описывает любовь через поступки. К концу главы он связывает её с верой и надеждой.','Какое действие в стихах 4–7 вам запомнилось?','COL 3:14'],
+'PSA 118:105':['Стезя — путь или тропа. Псалмопевец сравнивает слово Бога с лампой, которая освещает дорогу у ног путника.','Что можно увидеть при свете небольшой лампы?','JOH 1:5'],
+'MAT 6:34':['Эта мысль завершает часть Нагорной проповеди о повседневных заботах. Выше Иисус говорит о птицах и полевых лилиях.','Что говорится в стихах 26 и 28 о внимании к окружающему миру?','PSA 55:4'],
+'PSA 117:24':['Слово «оный» указывает на уже упомянутый день. Призыв к радости звучит во множественном числе.','С кем хочется разделить сегодняшнюю радость?','PHI 4:4'],
+'MAT 7:12':['Иисус приглашает посмотреть на собственный поступок глазами другого человека. Прочитайте также стихи 7–11 о просьбе и ответе.','Как вы хотели бы, чтобы вас выслушали?','LUK 6:36'],
+'PHI 4:13':['В стихах 11–12 Павел рассказывает, как ему приходилось жить и в нужде, и в достатке. Это уточняет, о какой силе он говорит.','Что меняет чтение двух предыдущих стихов?','PHI 4:4']};
+const reader=$('reader'),panel=$('panel'),key='altar-public-v1';
+let st={},localOK=true;try{st=JSON.parse(localStorage.getItem(key))||{}}catch{localOK=false}
+if(!Array.isArray(st.fav))st.fav=[];
+st.fav=st.fav.filter(r=>idx.has(r));const persist=()=>{try{localStorage.setItem(key,JSON.stringify(st))}catch{localOK=false}};
+const original=[...lists[0]];
+function curate(){lists[0]=idx.has(st.feature)?['Лента',st.feature,...original.slice(1).filter(x=>x!==st.feature)]:[...original]}
+curate();
+let group=lists[st.group]?st.group:0,order=!!st.order,r=idx.has(st.r)?st.r:lists[group][1],timer,lastWheel=0,query='',device=/(iPad|iPhone|iPod)/.test(navigator.userAgent)?0:/Android/i.test(navigator.userAgent)?1:2;
+if(!order&&!lists[group].includes(r))r=lists[group][1];
+function toast(s){document.querySelector('.notice')?.remove();const t=document.createElement('div');t.className='notice';t.role='status';t.textContent=s;(panel.open?panel:reader.open?reader:document.body).append(t);clearTimeout(timer);timer=setTimeout(()=>t.remove(),2500)}
+function show(h,s){$('heading').textContent=h;$('content').innerHTML=s;if(!panel.open)panel.showModal();panel.scrollTop=0}
+function close(){if(panel.open)panel.close()}
+const act=(a,l,cl='btn wide')=>'<button class="'+cl+'" data-a="'+a+'">'+l+'</button>';
+const jump=(ref,label)=>'<button class="result" data-jump="'+ref+'"><b>'+title(ref)+'</b>'+esc(label||txt(ref))+'</button>';
+function draw(animate=false){
+ const val=txt(r),list=lists[group],n=order?idx.get(r)+1:list.indexOf(r),max=order?refs.length:list.length-1;
+ $('quote').textContent=val.length>99?val.slice(0,92).trim()+'…':val;$('quote').style.fontSize=val.length>74?'clamp(16px,1.35vw,21px)':'';
+ $('previewRef').textContent=title(r);$('counter').textContent=order?db[parts(r)[0]][1]:n+' / '+max;
+ $('reading').textContent=val;$('reading').className='reading'+(val.length>115?' many':'')+(st.large?' large':'');$('reading').scrollTop=0;
+ $('reading').style.touchAction=$('reading').scrollHeight>$('reading').clientHeight+1?'pan-y pinch-zoom':'pan-x pinch-zoom';
+ $('center').style.touchAction=$('reading').style.touchAction;
+ document.querySelector('.forYou').classList.toggle('active',!order);document.querySelector('.forBook').classList.toggle('active',order);
+ all('.meter div').forEach(el=>el.style.transform='scaleX('+n/max+')');
+ $('readscreen').classList.toggle('night',!!st.night);
+ $('ref').innerHTML=title(r)+icon('down');$('status').textContent=order?'Стих '+parts(r)[2]:(group?'Подборка':'Лента')+' · '+n+' из '+max;
+ $('more').textContent=explain[r]||st.feature===r&&st.note?'О стихе · Пояснение':'О стихе';
+ $('stream').classList.toggle('on',!order);$('order').classList.toggle('on',order);
+ all('[data-a="save"]').forEach(x=>{const on=st.fav.includes(r);x.classList.toggle('fill',on);x.setAttribute('aria-label',on?'Убрать из закладок':'Сохранить');x.setAttribute('aria-pressed',String(on))});
+ all('[data-a="back"]').forEach(x=>x.disabled=order&&n===1);all('[data-a="next"]').forEach(x=>x.disabled=order&&n===max);
+ $('readBtn').innerHTML=(st.r?'Продолжить':'Листать стихи')+' '+icon('swipe');
+ if(reader.open){Object.assign(st,{group,order,r});persist()}
+}
+function read(ref=r,seq=order){if(!idx.has(ref))return;close();r=ref;order=seq;if(!reader.open)reader.showModal();draw(true)}
+function pick(i){group=i;read(lists[group][1],false)}
+function step(d){
+ if(panel.open)return;
+ let l=lists[group],i=l.indexOf(r)+d;
+ if(order){r=refs[idx.get(r)+d]||r}
+ else if(i>=l.length&&reader.open){show('Время для паузы','<p>Вы дошли до конца. Можно перечитать главу или выбрать следующую тему.</p>'+act('chapter','Прочитать главу')+act('feed','Выбрать подборку','btn wide out')+act('exit','Завершить чтение','btn wide out'));return}
+ else r=l[i<1?l.length-1:i>=l.length?1:i];draw(true)
+}
+function topics(){show('Выберите ленту',lists.map((l,i)=>'<button class="result" data-group="'+i+'"><b>'+l[0]+'</b>'+((l.length-1)+' стихов')+' · Читать с начала</button>').join('')+act('random','Случайный стих','btn wide out'))}
+document.querySelector('.cards').innerHTML=lists.slice(1).map((l,i)=>'<button class="tile" data-group="'+(i+1)+'"><span class="round">'+icon('arrow')+'</span><div><b>'+l[0]+'</b><span>'+(l.length-1)+' стихов · Открыть подборку</span></div></button>').join('');
+
+function chapter(b=parts(r)[0],c=parts(r)[1],focus=true){
+ const ch=db[b][2][c-1];
+ show('Читать главу','<div class="chapbar"><select id="bookList" aria-label="Книга">'+books.map(x=>'<option value="'+x+'" '+(b===x?'selected':'')+'>'+db[x][0]+'</option>').join('')+'</select><select id="chNum" aria-label="Глава">'+db[b][2].map((x,i)=>'<option '+(c===i+1?'selected':'')+'>'+(i+1)+'</option>').join('')+'</select></div><p class="sm">Нажмите на стих, чтобы читать с него по порядку.</p>'+ch.map((v,i)=>{const a=b+' '+c+':'+(i+1);return '<button class="result ch '+(a===r?'sel':'')+'" data-jump="'+a+'"><sup>'+(i+1)+'</sup>'+esc(v)+'</button>'}).join('')+ (db[b][2][c]?act('nextchap','Следующая глава','btn out wide'):''));
+ $('bookList').onchange=e=>chapter(e.target.value,1,false);$('chNum').onchange=e=>chapter(b,+e.target.value,false);
+ if(focus){let el=panel.querySelector('.sel');if(el&&el.offsetTop>panel.clientHeight*.49)panel.scrollTop=el.offsetTop-panel.clientHeight*.38}
+}
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+const aliases={PSA:['псалом','псалтирь','псалмы','псалтырь'],JOH:['иоанн','иоанна','евангелие от иоанна','иоан','ин'],MAT:['матфея','матфей','евангелие от матфея','мат'],MAR:['марка','марк'],LUK:['луки','лука'],GEN:['бытие'],ROM:['к римлянам'],PHI:['фил','к филиппийцам']};
+let searchIndex;
+function lookup(){
+ let s=norm($('q').value);query=$('q').value;let dest=$('results');
+ if(s.length<2){dest.innerHTML='<p class="sm">Введите хотя бы два символа. Например, «любовь» или «Пс 90».</p>'+act('chapter','Выбрать книгу и главу','btn wide out');return}
+ let hit=s.match(/^([1-4]?\s*[а-яa-z ]+?)\s*(\d+)(?:\s+(\d+))?$/i);
+ if(hit){let b=books.find(k=>[k,...db[k].slice(0,2),db[k][0].replace(/^От /,''),...(aliases[k]||[])].some(a=>norm(a).replaceAll(' ','')===hit[1].replaceAll(' ','')));
+ if(b){let c=+hit[2],ch=db[b][2][c-1];dest.innerHTML=ch?(hit[3]?(ch[+hit[3]-1]?jump(b+' '+c+':'+Number(hit[3])):'<p>В этой главе нет такого стиха.</p>'):ch.map((v,i)=>jump(b+' '+c+':'+(i+1))).join('')):'<p>В этой книге нет такой главы.</p>';return}}
+ if(!searchIndex)searchIndex=refs.map(x=>norm(txt(x)));
+ let list=[];for(let i=0;i<searchIndex.length;i++)if(searchIndex[i].includes(s))list.push(refs[i]);
+ dest.innerHTML='<p class="sm">Найдено совпадений — '+list.length+(list.length>60?'. Показаны первые 60. Уточните запрос.':!list.length?'. Проверьте написание или сократите запрос.':'')+'</p>'+list.slice(0,60).map(x=>jump(x)).join('')
+}
+function find(){show('Найти стих','<input id="q" type="search" placeholder="Ин 3:16, Пс 90 или несколько слов" aria-label="Поиск по тексту и адресу" maxlength="160" value="'+esc(query)+'"><div id="results"></div>');let id;$('q').oninput=()=>{clearTimeout(id);id=setTimeout(()=>{if($('q'))lookup()},170)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(id);lookup()}};lookup();$('q').focus()}
+function more(){
+ const ex=explain[r];
+ show(title(r),'<div class="verse">'+esc(txt(r))+'</div><p class="sm">Синодальный перевод</p><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">'+
+ (st.note&&r===st.feature?'<div class="box"><div class="eyebrow">Заметка редактора · Демо</div>'+esc(st.note)+'</div>':'')+
+ (ex?'<div class="eyebrow">Пояснение · Черновик</div><p>'+ex[0]+'</p><h3>Для размышления</h3><p>'+ex[1]+'</p><h3>Прочитайте также</h3>'+jump(ex[2]):'<p>Для этого места пока нет редакционного разбора. Прочитайте главу целиком, чтобы увидеть контекст.</p>')+
+ act('chapter','Открыть главу')+act('share','Сделать открытку','btn wide out'))
+}
+function settings(){show('Настройки чтения','<div class="eyebrow">Синодальный перевод</div>'+act('feed','Подборки','btn wide out')+act('chapter','Книги и главы','btn wide out')+act('font',st.large?'Обычный шрифт':'Увеличить шрифт','btn wide out')+act('night',st.night?'Вернуть рассвет':'Ночной режим','btn wide out')+act('random','Случайный стих','btn wide out')+act('pay','Алтарь Плюс')+'<p class="sm" style="margin-top:20px">Листайте вверх или вниз. Дважды коснитесь текста, чтобы сохранить стих. На компьютере работают колесо и стрелки. Чтобы вернуться на сайт, нажмите крестик.</p>')}
+function pay(){
+ let msg=st.sub==='trial'?'Вы пробуете «Плюс» без карты. Через 7 дней останется бесплатный доступ.':st.sub==='off'?'Продление выключено. В реальной версии преимущества сохранятся до конца оплаченного срока.':st.sub==='active'?'Подписка активна · '+(st.year?'1 190 ₽ в год':'149 ₽ в месяц')+'.':'Попробуйте расширенные разборы и аудиопланы. В демо можно проверить только оформление и отмену.';
+ show('Алтарь Плюс','<div class="note">Демонстрация. Платёжные данные не запрашиваются, списаний нет.</div><p>'+msg+'</p>'+
+ (st.sub==='active'?act('unsub','Отключить продление')+act('revoke','Запретить списания и отвязать способ','btn wide out'):
+ '<div class="tabs" style="margin:18px 0"><button data-a="month" class="tab '+(!st.year?'on':'')+'">149 ₽ / мес.</button><button data-a="year" class="tab '+(st.year?'on':'')+'">1 190 ₽ / год</button></div><p class="sm">При оплате за год экономия 598 ₽ по сравнению с 12 ежемесячными платежами.</p>'+act('checkout','Пример оплаты · '+(st.year?'1 190':'149')+' ₽')+(!st.sub?act('trial','7 дней без карты','btn wide out'):''))+
+ (st.sub?act('resetpay','Сбросить демо подписки','btn wide out'):'')+act('close','Закрыть','btn out wide'))
+}
+function checkout(){show('Пример оплаты','<div class="note">Тестовый экран без реального платежа</div><div class="box"><b>Алтарь Плюс</b><h3>'+(st.year?'1 190 ₽ за год':'149 ₽ за месяц')+'</h3><p>Затем '+(st.year?'1 190 ₽ каждый год':'149 ₽ каждый месяц')+' до отмены. Продление можно отключить в подписке.</p></div><label>Способ оплаты<select><option>СБП · демонстрация</option><option>Банковская карта · демонстрация</option></select></label><label><input id="agree" type="checkbox" style="width:auto"> Согласен с условиями регулярных платежей</label>'+act('paid','Смоделировать успешную оплату')+act('pay','Вернуться','btn wide out'))}
+function admin(){
+ show('Редактор ленты','<div class="note">Демо админки. Изменения видны только в этом браузере.</div><div class="eyebrow">66 книг · 31 169 стихов</div><label>Первый стих ленты<select id="featured">'+original.slice(1).map(x=>'<option value="'+x+'" '+(x===lists[0][1]?'selected':'')+'>'+title(x)+'</option>').join('')+'</select></label><div class="box" id="proof"></div><label>Отдельная заметка редактора<textarea id="edit" rows="3" maxlength="350" placeholder="Небольшое пояснение к стиху…">'+esc(st.note||'')+'</textarea></label><p class="sm">Текст Писания защищён от изменения. Заметка появится в разделе «О стихе».</p>'+act('publish','Сохранить и открыть ленту')+act('restore','Вернуть исходную подборку','btn wide out'));
+ $('proof').textContent=txt($('featured').value);$('featured').onchange=()=>{$('proof').textContent=txt($('featured').value);$('edit').value=$('featured').value===st.feature?st.note||'':''}
+}
+
+let installEvent;
+const web=location.protocol!=='file:';
+const guides=[
+ ['Откройте сайт в Safari.','Нажмите «Поделиться» → «На экран „Домой“».','Включите «Открывать как веб-приложение», если есть такой пункт. Нажмите «Добавить» и первый раз откройте «Алтарь» с иконки при подключённом интернете.'],
+ ['Откройте сайт в Chrome и нажмите ⋮.','Выберите «Установить и создать ярлык» → «Установить» или «Добавить на главный экран».','Подтвердите установку. Названия зависят от версии Chrome.'],
+ ['Откройте сайт в Chrome на компьютере.','Нажмите значок установки в адресной строке или откройте меню ⋮ → «Транслировать, сохранить, поделиться».','Выберите «Установить страницу как приложение» и подтвердите.']];
+function deviceInfo(i){
+ all('[data-device]').forEach(x=>x.classList.toggle('on',+x.dataset.device===i));
+ $('guide').innerHTML='<ol>'+guides[i].map(u=>'<li>'+u+'</li>').join('')+'</ol>';
+ $('installText').textContent=web?'Установите «Алтарь» из браузера. Если кнопки установки нет, можно продолжать читать на сайте.':'Сейчас открыт локальный макет. Инструкция заработает после публикации веб-приложения на сайте с HTTPS. Сам файл уже можно читать без интернета.'
+}
+deviceInfo(device);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('nativeInstall').hidden=false;$('nativeInstall').style.display='inline-flex'});
+function share(){
+ show('Поделиться стихом','<canvas id="postcard" width="1080" height="1350" style="width:min(100%,290px);display:block;margin:auto;border-radius:16px"></canvas>'+act('download','Скачать открытку')+act('copy','Скопировать текст','btn wide out')+(navigator.share?act('send','Поделиться…','btn wide out'):'')+'<p class="sm" style="margin-top:15px">Изображение можно отправить в Telegram, ВКонтакте или в семейный чат.</p>');
+ const pic=$('postcard'),ctx=pic.getContext('2d'),img=new Image(),now=r;
+ const render=()=>{
+ ctx.fillStyle='#ffefd6';ctx.fillRect(0,0,1080,1350);
+ if(img.naturalWidth){let ht=1350,wi=ht*img.naturalWidth/img.naturalHeight;ctx.drawImage(img,(1080-wi)*.58,0,wi,ht)}
+ ctx.fillStyle='#153933';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 30px Arial';ctx.fillText('А Л Т А Р Ь',540,108);
+ let fs=78,lines;do{fs--;ctx.font=fs+'px Georgia, serif';lines=[''];for(let w of txt(now).split(/\s+/)){let k=lines.length-1,ns=(lines[k]+' '+w).trim();if(ctx.measureText(ns).width>925)lines.push(w);else lines[k]=ns}}while(lines.length*fs*1.28>572&&fs>22);
+ let y=462-(lines.length-1)*fs*.64;lines.forEach((s,i)=>ctx.fillText(s,540,y+i*fs*1.28,920));ctx.font='bold 32px Arial';ctx.fillText(title(now),540,y+(lines.length-1)*fs*1.28+98);ctx.font='27px Arial';ctx.fillText('Синодальный перевод',540,y+(lines.length-1)*fs*1.28+146)
+ };
+ render();img.onload=render;img.src=getComputedStyle(document.documentElement).getPropertyValue('--lake').trim().slice(4,-1).replace(/["']/g,'')
+}
+const actions={homefeed:()=>pick(0),
+ open:()=>read(),close,exit:()=>{close();reader.close();draw()},back:()=>flip(-1),next:()=>flip(1),
+ feed:()=>order?(group=0,read(lists[0][1],false)):topics(),book:()=>order?chapter():read(r,true),find,more,chapter:()=>chapter(),nextchap:()=>chapter($('bookList').value,+$('chNum').value+1,false),
+ random:()=>read(refs[Math.floor(Math.random()*refs.length)],true),
+ saved:()=>show('Мои закладки',st.fav.length?st.fav.map(x=>jump(x)).join(''):'<p>Нажмите сердечко под стихом. Сохранённые места появятся здесь.</p>'+act('open','К чтению')),
+ save:()=>{let on=st.fav.includes(r);if(on)st.fav=st.fav.filter(x=>x!==r);else st.fav.unshift(r);persist();draw();toast(!localOK?'Только до закрытия страницы':on?'Убрано из закладок':'Добавлено в закладки')},
+ settings,night:()=>{st.night=!st.night;close();draw()},font:()=>{st.large=!st.large;close();draw()},
+ share,download:()=>{let a=document.createElement('a');a.href=$('postcard').toDataURL();a.download='Алтарь — '+title(r).replace(':','-')+'.png';a.click()},
+ send:async()=>{try{await navigator.share({text:txt(r)+'\n'+title(r)+' · Синодальный перевод'})}catch(e){if(e.name!=='AbortError')toast('Скопируйте текст или скачайте открытку')}} ,
+ copy:async()=>{let text=txt(r)+'\n'+title(r)+' · Синодальный перевод';try{await navigator.clipboard.writeText(text);toast('Скопировано')}catch{show('Скопируйте текст','<textarea rows="7" readonly id="manual">'+esc(text)+'</textarea>');$('manual').select()}},
+ admin,publish:()=>{st.feature=$('featured').value;st.note=$('edit').value.trim();curate();pick(0);toast('Сохранено в демоверсии')},restore:()=>{delete st.feature;delete st.note;curate();pick(0)},
+ pay,year:()=>{st.year=true;pay()},month:()=>{st.year=false;pay()},checkout,paid:()=>{if(!$('agree').checked)return toast('Подтвердите условия демо');st.sub='active';persist();pay()},
+ trial:()=>{st.sub='trial';persist();pay()},resetpay:()=>{delete st.sub;delete st.year;persist();pay()},unsub:()=>{st.sub='off';persist();pay()},revoke:()=>{st.sub='off';persist();show('Списания запрещены','<p>В этом примере отвязали способ оплаты и отключили продление. Реальных списаний не было.</p>'+act('pay','К подписке'))},
+ install:async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('nativeInstall').style.display='none'}},
+ about:()=>show('Об «Алтаре»','<p>«Алтарь» — независимое русскоязычное приложение. Сравнение с TikTok описывает жест листания. Проект не связан с этой платформой. Листайте отдельные стихи в ленте или читайте книги по порядку. В подборках есть примеры пояснений для обсуждения с редактором.</p><h3>Текст Библии</h3><p>Синодальный перевод из <a class="uline" href="https://ebible.org/details.php?id=russyn" target="_blank" rel="noopener">eBible.org</a>, набор russyn в общественном достоянии. В него входят 66 книг, 1 189 глав и 31 169 стихов. Дополнительные книги православных изданий в эту версию не включены.</p><h3>Данные на устройстве</h3><p>Позиция чтения, избранное, настройки и демонстрационные изменения остаются в текущем браузере. При очистке данных они исчезнут. Сервис не отправляет их на сервер. Оплата и админка работают только для демонстрации.</p>'+act('admin','Открыть демо админки','btn wide out'))
+};
+document.addEventListener('click',e=>{
+ const item=e.target.closest('button');if(!item||Date.now()<guardClick)return;
+ let d=item.dataset;if(d.a&&actions[d.a])actions[d.a]();else if(d.jump)read(d.jump,true);else if(d.group!==undefined)pick(+d.group);else if(d.device!==undefined)deviceInfo(+d.device)
+});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let lastDirection=1,guardClick=0;
+function moveIn(el,dir,start=0){
+ if(reduced.matches)return;
+ el.getAnimations().forEach(a=>a.cancel());
+ el.animate([{opacity:.16,transform:'translate3d(0,'+((dir*el.offsetHeight*.57)+start)+'px,0)'},{opacity:1,transform:'translate3d(0,0,0)'}],{duration:335,easing:'cubic-bezier(.16,.76,.22,1)'})
+}
+function flip(d,offset=0){
+ let view=reader.open?$('readscreen'):$('demo'),front=view.querySelector('.front'),old=front.cloneNode(true),previous=r;
+ old.removeAttribute('id');old.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));old.setAttribute('aria-hidden','true');old.inert=true;
+ const top=front.offsetTop,left=front.offsetLeft,width=front.offsetWidth,height=front.offsetHeight;
+ front.style.transform='';front.style.opacity='';step(d);
+ if(reduced.matches||panel.open||r===previous)return;
+ old.classList.add('ghost');
+ Object.assign(old.style,{top:top+'px',left:left+'px',width:width+'px',height:height+'px',transform:'',opacity:''});
+ view.append(old);let end=old.animate([{opacity:Math.max(.15,1-Math.abs(offset)/height),transform:'translate3d(0,'+offset+'px,0)'},{opacity:0,transform:'translate3d(0,'+(offset-d*height*.55)+'px,0)'}],{duration:200,easing:'cubic-bezier(.25,.55,.37,1)',fill:'forwards'});end.onfinish=()=>old.remove();
+ moveIn(front,d,Math.max(-height*.34,Math.min(height*.34,offset)))
+}
+document.addEventListener('keydown',e=>{if(panel.open||!reader.open)return;if(['ArrowDown','ArrowUp'].includes(e.key)){let q=$('reading');if(document.activeElement===q&&q.scrollHeight>q.clientHeight+1)return;e.preventDefault();if(!e.repeat)flip(e.key==='ArrowDown'?1:-1)}});
+for(let el of [$('readscreen'),$('demo')]){
+ let start=null,front=el.querySelector('.front'),tap=0;
+ const scrolling=e=>e.target.closest('#reading')&&$('reading').scrollHeight>$('reading').clientHeight+1;
+ el.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||scrolling(e)||e.target.closest('.bar,.compact,.actions,.hint,.phoneTop'))return;
+ start={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false,h:front.offsetHeight};
+ });
+ el.addEventListener('pointermove',e=>{
+ if(!start||start.id!==e.pointerId)return;let dy=e.clientY-start.y;
+ if(!start.drag){if(Math.abs(dy)<8||Math.abs(dy)<Math.abs(e.clientX-start.x))return;start.drag=true;el.setPointerCapture(e.pointerId);front.getAnimations().forEach(a=>a.cancel())}
+ if(!reduced.matches){front.style.transform='translate3d(0,'+dy*.72+'px,0)';front.style.opacity=Math.max(.16,1-Math.abs(dy)/start.h)}
+ });
+ function release(e){
+ if(!start||start.id!==e.pointerId)return;let s=start;start=null;
+ let dy=e.clientY-s.y,duration=performance.now()-s.t;
+ if(s.drag){
+ guardClick=Date.now()+240;let offset=dy*.72;
+ front.style.transform='';front.style.opacity='';
+ if(e.type==='pointerup'&&(Math.abs(dy)>58||Math.abs(dy)>21&&duration<220)){flip(-Math.sign(dy),offset)}
+ else if(!reduced.matches)front.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],{duration:190,easing:'ease-out'});
+ return}
+ if(e.type==='pointerup'&&e.target.closest('#reading')){
+ if(tap&&Date.now()-tap<330){tap=0;if(!st.fav.includes(r))actions.save();let h=document.createElement('span');h.className='burst';h.innerHTML=icon('heart');el.append(h);setTimeout(()=>h.remove(),750);window.getSelection()?.removeAllRanges()}else tap=Date.now()
+ }
+ }
+ el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);
+ el.addEventListener('wheel',e=>{if(panel.open||scrolling(e)||e.ctrlKey)return;e.preventDefault();if(Math.abs(e.deltaY)>9&&Date.now()-lastWheel>390){flip(Math.sign(e.deltaY));lastWheel=Date.now()}},{passive:false});
+}
+
+draw();if(location.hash==='#read'||navigator.standalone===true||matchMedia('(display-mode: standalone)').matches)read();
+document.removeEventListener('click',waitForText);if(queued)queued.click();
+if(web&&'serviceWorker' in navigator){
+ const info=$('offlineInfo');
+ info.textContent='Готовим чтение без интернета…';
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>{
+ info.textContent='Готово. Теперь можно читать без интернета.';
+ if((navigator.standalone||matchMedia('(display-mode: standalone)').matches)&&!st.offlineTip){toast('Теперь можно читать без интернета');st.offlineTip=true;persist()}
+ }).catch(()=>{info.textContent='Офлайн-копия недоступна. Попробуйте открыть сайт повторно с интернетом.'})
+}
+
+}
+startApp().catch(e=>{console.error(e);let b=document.createElement('p');b.className='notice';b.textContent='Не удалось загрузить текст. Откройте в свежей версии Safari, Chrome или Edge и проверьте соединение при первом запуске.';document.body.appendChild(b)});
+
+</script></body></html>

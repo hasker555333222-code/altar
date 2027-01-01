@@ -1,0 +1,24 @@
+{
+  "name": "Алтарь",
+  "short_name": "Алтарь",
+  "lang": "ru",
+  "start_url": "./index.html#read",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcf8f0",
+  "theme_color": "#163c39",
+  "icons": [
+    {
+      "src": "./icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "description": "Библия на русском языке. Листайте стихи и читайте главы без интернета."
+}
