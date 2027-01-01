@@ -6,8 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex,nofollow">
-<title>Алтарь · Как TikTok, только для верующих</title>
-<meta name="theme-color" content="#153f3d"><meta name="description" content="Читайте Библию на русском. Один стих на экране, вся глава под рукой.">
+<title>Алтарь · Слово Божие на всяк день</title>
+<meta name="theme-color" content="#153f3d"><meta name="description" content="Священное Писание на русском языке. Читайте стих за стихом и делитесь с ближними.">
 <link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon180.png"><link rel="icon" href="./icon192.png">
 <style>
 :root{--ink:#163c39;--paper:#fcf8f0;--mute:#52635e;--gold:#955426;--line:#14393226;--serif:Georgia,'Times New Roman',serif;--lake:url(./lake.webp)}
@@ -39,13 +39,20 @@ header,.hero{position:relative}header{height:94px;border-bottom:1px solid var(--
 @media(prefers-reduced-motion:reduce){.burst{display:none}}
 #readscreen,#demo{-webkit-touch-callout:none}#readscreen .reading{-webkit-user-select:none;user-select:none}#reader .compact button,#reader .bar button{touch-action:manipulation}
 @supports (-webkit-touch-callout:none){.readerScreen{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}}
+/* verse-head */
+.heroText h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(54px,min(6.8vw,11.3vh),96px);letter-spacing:-.046em;line-height:1.04;margin:27px 0 29px}
+.heroText h1 em{font-size:1.04em;letter-spacing:-.045em}
+.heroText p{max-width:462px;text-wrap:pretty}.heroText .eyebrow{letter-spacing:.18em}
+@media(max-width:980px){.heroText h1{font-size:6.7vw}}
+@media(max-width:780px){.heroText h1{font-size:clamp(40px,12.75vw,77px);margin:23px 0 22px}.heroText p{max-width:370px;text-wrap:balance}.heroText .row{gap:9px}.heroText .btn{font-size:15px;gap:8px;padding:12px 15px}}
+@media(max-width:380px){.heroText .btn{font-size:14px;gap:6px;padding:10px 9px}.heroText .btn svg{width:16px}}
 </style></head>
 <body>
 <div class="heroBox" id="start">
 <header class="wrap"><a class="brand" href="#start"><span data-i="logo"></span>Алтарь</a><nav><a href="#topics">Подборки</a><a href="#plus">Подписка</a><button data-a="about">О проекте</button></nav><a href="#install" class="btn mini out"><span data-i="download"></span>Установить</a></header>
-<main class="hero wrap"><div class="heroText"><div class="eyebrow"><span data-i="swipe"></span>Библия в формате ленты</div><h1>Как TikTok,<br>только для<br><em>верующих.</em></h1>
-<p>Листайте стихи из Библии вверх, как короткие видео. Новый свайп — новый стих.</p>
-<div class="row"><button class="btn" data-a="open" id="readBtn">Листать стихи <span data-i="swipe"></span></button><button class="btn out" data-a="find"><span data-i="search"></span>Найти стих</button></div><div class="fine">Бесплатно <i></i> Без регистрации <i></i> На русском</div></div>
+<main class="hero wrap"><div class="heroText"><div class="eyebrow"><span data-i="book"></span>Синодальный перевод</div><h1>Слово Божие<br><em>на всяк день</em></h1>
+<p>Читайте Писание стих за стихом. Что тронет сердце ваше, тем поделитесь с ближним.</p>
+<div class="row"><button class="btn" data-a="open" id="readBtn">Читать Писание <span data-i="swipe"></span></button><button class="btn out" data-a="find"><span data-i="search"></span>Найти стих</button></div><div class="fine">Бесплатно <i></i> Без регистрации <i></i> На русском</div></div>
 <div class="stage">
 <div class="phone"><div class="screen scenic" id="demo">
 <div class="phoneTop"><button data-a="saved" aria-label="Закладки"><span data-i="bookmark"></span></button><button data-a="homefeed" class="forYou">Для вас</button><button data-a="book" class="forBook">По порядку</button><button data-a="find" aria-label="Поиск"><span data-i="search"></span></button></div>
@@ -54,7 +61,7 @@ header,.hero{position:relative}header{height:94px;border-bottom:1px solid var(--
 <button class="hint" data-a="next"><span data-i="swipe"></span>Листайте вверх</button><div class="meter"><div></div></div></div></div>
 <div class="steps"><button class="round" data-a="back" aria-label="Предыдущий стих"><span data-i="up"></span></button><span class="n" id="counter"></span><button class="round" data-a="next" aria-label="Следующий стих"><span data-i="down"></span></button></div></div></main></div>
 
-<section class="wrap intro" id="topics"><div class="eyebrow">Тематические подборки</div><h2>Что сейчас на сердце?</h2>
+<section class="wrap intro" id="topics"><div class="eyebrow">Тематические подборки</div><h2>Что ныне на сердце?</h2>
 <div class="cards"></div></section>
 <section class="dark" id="plus"><div class="split wrap"><div><div class="eyebrow">Алтарь Плюс</div><h2>Для тех, кто хочет<br><em>читать глубже</em></h2>
 <p>Чтение, поиск, закладки и открытки останутся бесплатными. Для подписки готовим авторские разборы, аудиопланы и дополнительные темы оформления.</p><button class="btn" data-a="pay">Посмотреть подписку <span data-i="arrow"></span></button></div>
@@ -137,7 +144,7 @@ function draw(animate=false){
  $('stream').classList.toggle('on',!order);$('order').classList.toggle('on',order);
  all('[data-a="save"]').forEach(x=>{const on=st.fav.includes(r);x.classList.toggle('fill',on);x.setAttribute('aria-label',on?'Убрать из закладок':'Сохранить');x.setAttribute('aria-pressed',String(on))});
  all('[data-a="back"]').forEach(x=>x.disabled=order&&n===1);all('[data-a="next"]').forEach(x=>x.disabled=order&&n===max);
- $('readBtn').innerHTML=(st.r?'Продолжить':'Листать стихи')+' '+icon('swipe');
+ $('readBtn').innerHTML=(st.r?'Продолжить':'Читать Писание')+' '+icon('swipe');
  if(reader.open){Object.assign(st,{group,order,r});persist()}
 }
 function read(ref=r,seq=order){if(!idx.has(ref))return;close();r=ref;order=seq;if(!reader.open)reader.showModal();draw(true)}
@@ -196,7 +203,7 @@ function admin(){
 let installEvent;
 const web=location.protocol!=='file:';
 const guides=[
- ['Откройте сайт в Safari.','Нажмите «Поделиться» → «На экран „Домой“».','Включите «Открывать как веб-приложение», если есть такой пункт. Нажмите «Добавить» и первый раз откройте «Алтарь» с иконки при подключённом интернете.'],
+ ['Откройте сайт в Safari.','Нажмите «Поделиться» → «На экран „Домой“».','Включите «Открыть как веб-приложение», если есть такой пункт. Нажмите «Добавить» и первый раз откройте «Алтарь» с иконки при подключённом интернете.'],
  ['Откройте сайт в Chrome и нажмите ⋮.','Выберите «Установить и создать ярлык» → «Установить» или «Добавить на главный экран».','Подтвердите установку. Названия зависят от версии Chrome.'],
  ['Откройте сайт в Chrome на компьютере.','Нажмите значок установки в адресной строке или откройте меню ⋮ → «Транслировать, сохранить, поделиться».','Выберите «Установить страницу как приложение» и подтвердите.']];
 function deviceInfo(i){
@@ -232,7 +239,7 @@ const actions={homefeed:()=>pick(0),
  pay,year:()=>{st.year=true;pay()},month:()=>{st.year=false;pay()},checkout,paid:()=>{if(!$('agree').checked)return toast('Подтвердите условия демо');st.sub='active';persist();pay()},
  trial:()=>{st.sub='trial';persist();pay()},resetpay:()=>{delete st.sub;delete st.year;persist();pay()},unsub:()=>{st.sub='off';persist();pay()},revoke:()=>{st.sub='off';persist();show('Списания запрещены','<p>В этом примере отвязали способ оплаты и отключили продление. Реальных списаний не было.</p>'+act('pay','К подписке'))},
  install:async()=>{if(installEvent){await installEvent.prompt();installEvent=null;$('nativeInstall').style.display='none'}},
- about:()=>show('Об «Алтаре»','<p>«Алтарь» — независимое русскоязычное приложение. Сравнение с TikTok описывает жест листания. Проект не связан с этой платформой. Листайте отдельные стихи в ленте или читайте книги по порядку. В подборках есть примеры пояснений для обсуждения с редактором.</p><h3>Текст Библии</h3><p>Синодальный перевод из <a class="uline" href="https://ebible.org/details.php?id=russyn" target="_blank" rel="noopener">eBible.org</a>, набор russyn в общественном достоянии. В него входят 66 книг, 1 189 глав и 31 169 стихов. Дополнительные книги православных изданий в эту версию не включены.</p><h3>Данные на устройстве</h3><p>Позиция чтения, избранное, настройки и демонстрационные изменения остаются в текущем браузере. При очистке данных они исчезнут. Сервис не отправляет их на сервер. Оплата и админка работают только для демонстрации.</p>'+act('admin','Открыть демо админки','btn wide out'))
+ about:()=>show('Об «Алтаре»','<p>«Алтарь» создан для ежедневного чтения Священного Писания на русском языке. Листайте стихи, читайте главы по порядку и сохраняйте дорогие сердцу строки. Пояснения в тестовой версии ещё проходят редакторскую проверку.</p><h3>Текст Библии</h3><p>Синодальный перевод из <a class="uline" href="https://ebible.org/details.php?id=russyn" target="_blank" rel="noopener">eBible.org</a>, набор russyn в общественном достоянии. В него входят 66 книг, 1 189 глав и 31 169 стихов. Дополнительные книги православных изданий в эту версию не включены.</p><h3>Данные на устройстве</h3><p>Позиция чтения, избранное, настройки и демонстрационные изменения остаются в текущем браузере. При очистке данных они исчезнут. Сервис не отправляет их на сервер. Оплата и админка работают только для демонстрации.</p>'+act('admin','Открыть демо админки','btn wide out'))
 };
 document.addEventListener('click',e=>{
  const item=e.target.closest('button');if(!item||Date.now()<guardClick)return;
